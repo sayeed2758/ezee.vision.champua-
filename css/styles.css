@@ -1846,3 +1846,8 @@ body.dark-theme .pdf-reader-brand,body.dark-theme .pdf-reader-heading h2 { color
 @media(max-width:620px) {
   .hero-art.vistar-stage .vistar-floor-shadow { bottom:-13px; height:17px; filter:blur(6px); }
 }
+
+
+/* UPDATE 11 — Homepage class cards navigate to dedicated subject pages. */
+.class-choice-card { text-decoration:none; }
+.class-choice-card:focus-visible { outline:3px solid rgba(194,146,20,.7); outline-offset:3px; }
