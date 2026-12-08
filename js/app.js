@@ -129,10 +129,10 @@
   }
   function classCards() {
     setBreadcrumb(["Choose Class"]);
-    flowBackButton.hidden = true;
-    flowContent.innerHTML = `<div class="flow-intro"><span class="flow-step-number">01</span><div><h3>Select your class</h3><p>Choose from Class 6 to Class 10 to see the available learning material.</p></div></div>
-      <div class="class-card-grid">${classList.map((n) => `<button class="class-choice-card" type="button" data-class="${n}"><span>CLASS</span><b>${n}</b><small>Explore materials <i>↗</i></small></button>`).join("")}</div>`;
-    flowContent.querySelectorAll("[data-class]").forEach((btn) => btn.addEventListener("click", () => go(`#class/${btn.dataset.class}`)));
+    if (flowBackButton) flowBackButton.hidden = true;
+    if (!flowContent) return;
+    flowContent.innerHTML = `<div class="flow-intro"><span class="flow-step-number">01</span><div><h3>Select your class</h3><p>Choose a class to open its own dedicated learning page.</p></div></div>
+      <div class="class-card-grid">${classList.map((n) => `<a class="class-choice-card" href="class.html?class=${n}" aria-label="Open Class ${n} learning hub"><span>CLASS</span><b>${n}</b><small>Explore materials <i>↗</i></small></a>`).join("")}</div>`;
   }
   function subjectCards(classNum) {
     setBreadcrumb(["Choose Class", `Class ${classNum}`, "Choose Subject"]);
@@ -349,35 +349,26 @@
   function renderRoute() {
     const raw = location.hash.replace(/^#/, "");
     const parts = raw.split("/");
+    // Legacy hash routes now forward to their own dedicated pages.
     if (raw.startsWith("viewer/")) {
-      if (pdfReader && !pdfReader.hidden) return;
       const id = decodeURIComponent(parts.slice(1).join("/"));
-      const item = resources.find((r) => String(r.id) === id);
-      if (item) {
-        const m = String(item.className || "").match(/(\d+)/);
-        const classNum = m ? m[1] : "6";
-        const subject = findSubject(normalSubject(item.subject));
-        openViewer(item, classNum, subject);
-      } else {
-        classCards();
-        if (pdfReader) pdfReader.hidden = true;
-      }
+      location.replace(`pdf.html?id=${encodeURIComponent(id)}`);
       return;
     }
-    if (pdfReader && !pdfReader.hidden) closeViewer();
-    if (raw === "about" || raw === "contact") return;
-    if (raw === "top") { classCards(); return; }
-    if (!raw || raw === "resources" || raw === "classes") {
-      classCards();
-    } else if (parts[0] === "class" && classList.includes(Number(parts[1]))) {
-      subjectCards(Number(parts[1]));
-    } else if (parts[0] === "series" && classList.includes(Number(parts[1])) && subjectDefs.some((s) => s.id === parts[2])) {
-      seriesPage(Number(parts[1]), parts[2]);
-    } else if (parts[0] === "materials" && classList.includes(Number(parts[1])) && subjectDefs.some((s) => s.id === parts[2])) {
-      materialPage(Number(parts[1]), parts[2]);
-    } else {
-      classCards();
+    if (parts[0] === "class" && classList.includes(Number(parts[1]))) {
+      location.replace(`class.html?class=${Number(parts[1])}`);
+      return;
     }
+    if (parts[0] === "series" && classList.includes(Number(parts[1])) && subjectDefs.some((s) => s.id === parts[2])) {
+      location.replace(`subject.html?class=${Number(parts[1])}&subject=${encodeURIComponent(parts[2])}`);
+      return;
+    }
+    if (parts[0] === "materials" && classList.includes(Number(parts[1])) && subjectDefs.some((s) => s.id === parts[2])) {
+      location.replace(`materials.html?class=${Number(parts[1])}&subject=${encodeURIComponent(parts[2])}`);
+      return;
+    }
+    if (raw === "about" || raw === "contact") return;
+    if (raw === "top" || !raw || raw === "resources" || raw === "classes") classCards();
     activeHash = raw;
     if (classHub && raw) scrollToElement(classHub);
   }
