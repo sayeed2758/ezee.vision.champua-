@@ -85,6 +85,7 @@
             </svg>
             <button class="audio-button" id="introButton" type="button" aria-label="Play EZEE VISION CHAMPUA introduction" aria-pressed="false" title="Listen to the introduction">
               <svg class="speaker-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M3.5 10v8h5l6.5 5V5l-6.5 5h-5Z"/><path d="M18 10a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg>
+              <span class="audio-visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
               <span class="audio-button-ring" aria-hidden="true"></span>
             </button>
           </div>
@@ -161,8 +162,9 @@
           </label>
           <div class="resource-count" id="resourceCount">0 free resources</div>
         </div>
-        <div class="filter-row" id="filterRow" aria-label="Filter resources" hidden>
-          <button class="filter-chip active" type="button" data-filter="all">All resources</button>
+        <div class="resource-filter-selects" id="resourceFilterSelects" aria-label="Filter by class and subject" hidden>
+          <label class="resource-filter-control"><span>CLASS</span><select id="classFilter"><option value="all">All Classes</option></select></label>
+          <label class="resource-filter-control"><span>SUBJECT</span><select id="subjectFilter"><option value="all">All Subjects</option></select></label>
         </div>
         <div class="resource-grid" id="resourceGrid" aria-live="polite">
           <div class="empty-state">
@@ -194,6 +196,18 @@
       <p>Making learning resources easier to find, understand and use.</p>
       <div class="footer-links">
         <a href="#top">Home</a><a href="#about">About Us</a><a href="#resources">Resources</a>
+      </div>
+    </div>
+    <div class="footer-contact-panel" aria-label="Contact numbers and social links">
+      <div class="footer-contact-heading"><span>CONTACT & SUPPORT</span><b>We are here to help</b></div>
+      <div class="footer-contact-list">
+        <a class="footer-phone primary-phone" href="tel:+918917225693"><span class="phone-label">Primary Contact</span><strong>+91 89172 25693</strong></a>
+        <a class="footer-phone" href="tel:+919124478453"><span class="phone-label">Contact 2</span><strong>+91 91244 78453</strong></a>
+        <a class="footer-phone" href="tel:+917749916815"><span class="phone-label">Contact 3</span><strong>+91 77499 16815</strong></a>
+      </div>
+      <div class="footer-social-actions">
+        <a href="https://wa.me/918917225693" target="_blank" rel="noopener noreferrer" class="footer-social whatsapp-footer">WhatsApp Support ↗</a>
+        <a href="https://t.me/ezeevisionchampua" target="_blank" rel="noopener noreferrer" class="footer-social telegram-footer">Telegram Channel ↗</a>
       </div>
     </div>
     <div class="footer-bottom"><span>© <span id="currentYear"></span> EZEE VISION CHAMPUA. All rights reserved.</span><span>Created with purpose by Shahid Sir</span></div>
