@@ -974,3 +974,249 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     transition-duration: .01ms !important;
   }
 }
+
+/* ================================================================
+   UPDATE 06 — SCORE-MANTRA-INSPIRED PREMIUM VISUAL REFINEMENT
+   Keeps the existing EZEE VISION structure and features intact.
+   ================================================================ */
+:root {
+  --ev-soft-cream: #faf7ed;
+  --ev-social-ink: #2c2a27;
+  --ev-social-whatsapp: #16865a;
+  --ev-social-telegram: #1686bd;
+}
+
+/* Premium two-row header: warm glass surface, compact but readable. */
+.site-header {
+  background: rgba(250, 247, 238, .94) !important;
+  border-bottom: 1px solid rgba(62, 51, 29, .12);
+  box-shadow: 0 5px 22px rgba(53, 43, 22, .055);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+.dark-theme .site-header { background: rgba(18, 22, 30, .94) !important; }
+.top-strip { background: rgba(255,255,255,.13); }
+.top-strip-inner { min-height: 52px; }
+.top-links { gap: clamp(14px, 2.2vw, 27px); }
+.top-links a {
+  color: #34312c;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.1px;
+}
+.dark-theme .top-links a { color: var(--ink); }
+.brand-inner { min-height: 88px; }
+.brand-logo { width: 66px; height: 66px; }
+.brand-name {
+  font-family: 'Montserrat', 'DM Sans', system-ui, sans-serif;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 800 !important;
+  letter-spacing: -.8px;
+}
+.brand-name b {
+  font-weight: 850 !important;
+  background: linear-gradient(108deg, #a97100 0%, #d79d00 26%, #fff0a6 43%, #dfad22 57%, #b77a00 73%, #e7bd48 100%);
+  background-size: 230% auto;
+  color: #c28b00;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ev-gold-sheen 6.4s ease-in-out infinite;
+}
+.brand-tag { font-size: 9px; letter-spacing: 2.3px; }
+
+/* Match the reference's quiet outlined social circles, with a refined hover. */
+.top-actions { gap: 10px; }
+.top-actions .social-link {
+  display: inline-grid !important;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(74, 65, 48, .15);
+  border-radius: 50%;
+  color: var(--ev-social-ink);
+  background: rgba(255,255,255,.24);
+  box-shadow: 0 1px 4px rgba(40,32,17,.025), inset 0 1px 0 rgba(255,255,255,.5);
+  transform: translateY(0);
+}
+.top-actions .social-link svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .22s ease, color .22s ease;
+}
+.top-actions .whatsapp-social:hover,
+.top-actions .whatsapp-social:focus-visible {
+  color: var(--ev-social-whatsapp);
+  border-color: rgba(22,134,90,.32);
+  background: #eff9f2;
+  box-shadow: 0 6px 17px rgba(22,134,90,.12);
+}
+.top-actions .telegram-social:hover,
+.top-actions .telegram-social:focus-visible {
+  color: var(--ev-social-telegram);
+  border-color: rgba(22,134,189,.32);
+  background: #eff8fd;
+  box-shadow: 0 6px 17px rgba(22,134,189,.12);
+}
+.top-actions .social-link:hover svg { transform: scale(1.07) rotate(-3deg); }
+.top-actions .social-link:active { transform: scale(.93); }
+
+/* Warm centre glow + fine grid, closer to the supplied reference image. */
+body:not(.dark-theme) {
+  background:
+    radial-gradient(ellipse 48% 32% at 50% 23%, rgba(246, 204, 173, .17), transparent 78%),
+    radial-gradient(ellipse 40% 28% at 22% 45%, rgba(226, 207, 238, .12), transparent 76%),
+    radial-gradient(ellipse 42% 32% at 81% 60%, rgba(255, 220, 194, .13), transparent 76%),
+    var(--paper);
+}
+.hero.section-grid {
+  isolation: isolate;
+  background-color: #faf7ed;
+  background-image:
+    linear-gradient(to right, rgba(61, 53, 40, .085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 53, 40, .085) 1px, transparent 1px),
+    radial-gradient(ellipse 54% 46% at 51% 38%, rgba(247, 199, 185, .26), transparent 77%),
+    radial-gradient(ellipse 43% 36% at 23% 50%, rgba(224, 209, 239, .20), transparent 76%),
+    radial-gradient(ellipse 47% 37% at 82% 64%, rgba(255, 221, 184, .23), transparent 78%),
+    linear-gradient(135deg, rgba(255,255,255,.34), rgba(250,246,232,.1));
+  background-size: 50px 50px, 50px 50px, auto, auto, auto, auto;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 5% 9% 12%;
+  pointer-events: none;
+  border-radius: 48%;
+  background:
+    radial-gradient(ellipse at 50% 36%, rgba(245, 190, 186, .18), transparent 55%),
+    radial-gradient(ellipse at 32% 56%, rgba(215, 199, 237, .15), transparent 48%),
+    radial-gradient(ellipse at 74% 63%, rgba(255, 219, 166, .18), transparent 52%);
+  filter: blur(22px);
+  animation: ev-ambient-drift 13s ease-in-out infinite alternate;
+}
+.dark-theme .hero.section-grid {
+  background-color: #111722;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px),
+    radial-gradient(ellipse 54% 46% at 51% 38%, rgba(151, 92, 100, .12), transparent 77%),
+    radial-gradient(ellipse 43% 36% at 23% 50%, rgba(99, 78, 139, .10), transparent 76%),
+    radial-gradient(ellipse 47% 37% at 82% 64%, rgba(151, 111, 50, .12), transparent 78%);
+}
+
+/* Clear, strong typography — bold without crushed or over-inked letters. */
+.hero-copy h1 {
+  font-family: 'Montserrat', 'DM Sans', system-ui, sans-serif;
+  font-size: clamp(38px, 5.2vw, 68px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -2.4px !important;
+  line-height: 1.12 !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  color: #17171b;
+}
+.hero-copy h1 span {
+  font-weight: 850 !important;
+  color: #c38b00;
+  background: linear-gradient(108deg, #a97100 0%, #d79d00 25%, #fff0a6 43%, #e2ae1e 56%, #b77a00 73%, #edc95d 100%);
+  background-size: 230% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ev-gold-sheen 6.2s ease-in-out infinite;
+}
+
+/* Small premium light effects: restrained sheen, floating study mockup. */
+.button-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(105deg, #ff4b50 0%, #ff4149 45%, #f63e49 100%);
+  box-shadow: 0 10px 25px rgba(255, 70, 77, .17);
+}
+.button-primary::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20% auto -20% -42%;
+  width: 28%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.30), transparent);
+  transition: left .7s ease;
+}
+.button-primary:hover::after { left: 125%; }
+.hero-art .book-stack { animation: ev-book-float 7s ease-in-out infinite; }
+.hero-art .floating-note { animation: ev-note-float 6s ease-in-out infinite; }
+.hero-art .note-bottom { animation-delay: -2.7s; }
+.hero-art .orbit-one { animation: ev-orbit-breathe 10s ease-in-out infinite alternate; }
+
+@keyframes ev-gold-sheen {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+@keyframes ev-ambient-drift {
+  from { opacity: .72; transform: translate3d(-1.2%, -1%, 0) scale(.98); }
+  to { opacity: 1; transform: translate3d(1.2%, 1%, 0) scale(1.035); }
+}
+@keyframes ev-book-float {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(-3.8deg) translateY(-8px); }
+}
+@keyframes ev-note-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-5px) rotate(-1deg); }
+}
+@keyframes ev-orbit-breathe {
+  from { opacity: .62; transform: rotate(-18deg) scale(.98); }
+  to { opacity: 1; transform: rotate(-11deg) scale(1.025); }
+}
+
+/* Responsive header dimensions are measured by app.js for fixed positioning. */
+@media (max-width: 620px) {
+  .top-strip-inner { min-height: 45px; }
+  .brand-inner { min-height: 76px; }
+  .brand-logo { width: 53px; height: 53px; }
+  .brand-name { font-size: clamp(12px, 3.65vw, 15px); letter-spacing: -.55px; }
+  .brand-tag { font-size: 7px; letter-spacing: 1.7px; }
+  .top-links { gap: clamp(10px, 3.4vw, 17px); }
+  .top-links a { font-size: 12px; }
+  .top-actions { gap: 6px; }
+  .top-actions .social-link { width: 35px; height: 35px; }
+  .top-actions .social-link svg { width: 18px; height: 18px; }
+  .hero.section-grid {
+    background-size: 47px 47px, 47px 47px, auto, auto, auto, auto;
+  }
+  .hero-copy h1 {
+    font-size: clamp(23px, 7.05vw, 31px) !important;
+    letter-spacing: -1.45px !important;
+    white-space: nowrap;
+  }
+  .hero-copy h1 span { font-weight: 850 !important; }
+  .hero::before { inset: 7% -5% 10%; filter: blur(15px); }
+  .hero-art .book-stack { animation-duration: 8s; }
+}
+@media (max-width: 390px) {
+  .top-strip-inner, .brand-inner { padding-left: 12px; padding-right: 12px; }
+  .top-links { gap: 9px; }
+  .top-links a { font-size: 10.5px; }
+  .top-actions { gap: 4px; }
+  .top-actions .social-link { width: 31px; height: 31px; }
+  .top-actions .social-link svg { width: 17px; height: 17px; }
+  .brand { gap: 6px; }
+  .brand-logo { width: 48px; height: 48px; }
+  .brand-name { font-size: 11.5px; }
+  .brand-tag { font-size: 6.2px; letter-spacing: 1.2px; }
+  .hero-copy h1 { font-size: clamp(21px, 6.45vw, 25px) !important; letter-spacing: -1.15px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-name b, .hero-copy h1 span, .hero::before,
+  .hero-art .book-stack, .hero-art .floating-note, .hero-art .orbit-one {
+    animation: none !important;
+  }
+  .button-primary::after { display: none; }
+}
