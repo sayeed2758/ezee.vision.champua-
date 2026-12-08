@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Kalam:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Playfair+Display:wght@600;700;800&family=Kalam:wght@400;700&display=swap');
 
 :root {
   --paper: #f8f5eb;
@@ -619,4 +619,220 @@ img, svg { max-width: 100%; }
   .dotted-arrow-svg { flex-basis: 34px; width: 34px; min-width: 27px; }
   .audio-button { flex-basis: 55px; width: 55px; height: 55px; }
   .hero-motto { gap: 6px; font-size: 9px; letter-spacing: 1.5px; }
+}
+
+
+/* ===== UPDATE 04: STICKY HEADER, HIGH-CONTRAST SOCIAL ICONS, AUDIO PLAYBACK ANIMATION ===== */
+html { scroll-padding-top: 145px; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(250, 246, 235, .96);
+  box-shadow: 0 5px 18px rgba(30,25,10,.055);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.dark-theme .site-header { background: rgba(17,20,27,.96); }
+.brand-name {
+  font-family: 'Montserrat', 'Arial Black', sans-serif;
+  font-weight: 900;
+  letter-spacing: -.85px;
+}
+.brand-name b { font-weight: 900; }
+.hero-copy h1 {
+  font-family: 'Montserrat', 'Arial Black', sans-serif;
+  font-weight: 900;
+  letter-spacing: -1.9px;
+  text-shadow: .25px 0 currentColor, -.25px 0 currentColor;
+}
+.hero-copy h1 span { font-weight: 900; }
+
+/* Make social shortcuts unmistakable in the compact top navigation. */
+.top-actions .social-link {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  opacity: 1;
+  box-shadow: 0 2px 7px rgba(20,30,20,.06);
+}
+.top-actions .whatsapp-social {
+  color: #087b42;
+  border-color: rgba(24,156,87,.25);
+  background: #e8f8ed;
+}
+.top-actions .telegram-social {
+  color: #fff;
+  border-color: #147db8;
+  background: #1687c9;
+}
+.top-actions .social-link svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.25;
+}
+.top-actions .whatsapp-social svg { width: 22px; height: 22px; }
+.top-actions .telegram-social svg { width: 20px; height: 20px; }
+.top-actions .social-link:hover { transform: translateY(-2px); filter: saturate(1.12); }
+
+/* Audio playing state follows the actual MP3 playback events. The orbit stops
+   automatically on pause, error or the audio ended event. */
+.audio-button { isolation: isolate; overflow: visible; }
+.audio-button-ring {
+  inset: -13px;
+  border: 2px solid transparent;
+  border-top-color: rgba(151,103,0,.95);
+  border-right-color: rgba(217,157,0,.72);
+  border-radius: 50%;
+  opacity: 0;
+  transform: rotate(0deg);
+}
+.audio-button.is-playing {
+  animation: ev-audio-pulse 1.15s ease-in-out infinite;
+}
+.audio-button.is-playing .audio-button-ring {
+  opacity: 1;
+  animation: ev-audio-ring-spin 1.05s linear infinite;
+}
+.audio-button.is-playing .speaker-icon { display: none; }
+.audio-visualizer {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 29px;
+  height: 29px;
+}
+.audio-visualizer i {
+  display: block;
+  width: 4px;
+  height: 9px;
+  border-radius: 5px;
+  background: #111;
+  transform-origin: center;
+}
+.audio-button.is-playing .audio-visualizer { display: flex; }
+.audio-visualizer i:nth-child(1) { animation: ev-audio-bar .55s ease-in-out infinite alternate; }
+.audio-visualizer i:nth-child(2) { animation: ev-audio-bar .72s ease-in-out -.2s infinite alternate; }
+.audio-visualizer i:nth-child(3) { animation: ev-audio-bar .48s ease-in-out -.1s infinite alternate; }
+.audio-visualizer i:nth-child(4) { animation: ev-audio-bar .68s ease-in-out -.34s infinite alternate; }
+.audio-visualizer i:nth-child(5) { animation: ev-audio-bar .58s ease-in-out -.16s infinite alternate; }
+@keyframes ev-audio-ring-spin { to { transform: rotate(360deg); } }
+@keyframes ev-audio-bar { from { height: 6px; } to { height: 25px; } }
+@keyframes ev-audio-pulse {
+  0%,100% { box-shadow: 0 0 0 7px rgba(246,189,8,.13), 0 10px 28px rgba(216,154,0,.24); }
+  50% { box-shadow: 0 0 0 15px rgba(246,189,8,.045), 0 13px 32px rgba(216,154,0,.3); }
+}
+
+/* Contact panel with all three user-provided numbers. */
+.footer-contact-panel {
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  padding: 21px 22px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 17px;
+  background: rgba(255,255,255,.045);
+}
+.footer-contact-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.footer-contact-heading span { color: #f0c44b; font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+.footer-contact-heading b { color: #fff; font-size: 13px; }
+.footer-contact-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.footer-phone {
+  min-width: 0;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 11px;
+  background: rgba(255,255,255,.055);
+}
+.footer-phone:hover { border-color: rgba(240,196,75,.6); background: rgba(255,255,255,.09); }
+.phone-label { color: #a9b0bf; font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.footer-phone strong { color: #fff; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.primary-phone { border-color: rgba(240,196,75,.35); }
+.primary-phone .phone-label { color: #f0c44b; }
+.footer-social-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+.footer-social { min-height: 35px; padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: #fff; font-size: 11px; font-weight: 800; }
+.whatsapp-footer { background: #138b4b; }
+.telegram-footer { background: #137fb9; }
+
+/* Cloud-hosted PDFs use one clear open action; local PDFs keep the download action. */
+.resource-card-actions .external-resource { flex: 1 1 100%; min-height: 42px; }
+
+@media (max-width: 620px) {
+  html { scroll-padding-top: 118px; }
+  .top-actions .social-link { width: 32px; height: 32px; }
+  .top-actions .social-link svg { width: 19px; height: 19px; }
+  .top-actions .whatsapp-social svg { width: 20px; height: 20px; }
+  .top-actions .telegram-social svg { width: 18px; height: 18px; }
+  .hero-copy h1 {
+    font-size: clamp(20px, 6.5vw, 28px);
+    font-weight: 900;
+    letter-spacing: -1.2px;
+    text-shadow: .25px 0 currentColor, -.25px 0 currentColor;
+  }
+  .hero-copy h1 span { font-weight: 900; }
+  .brand-name { font-size: clamp(11px, 3.7vw, 15px); font-weight: 900; }
+  .footer-contact-panel { margin: 0 15px 22px; padding: 17px 13px; }
+  .footer-contact-list { grid-template-columns: 1fr; gap: 7px; }
+  .footer-phone { padding: 9px 11px; }
+  .footer-contact-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .footer-social-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 370px) {
+  .top-actions .social-link { width: 29px; height: 29px; }
+  .top-actions .social-link svg { width: 17px; height: 17px; }
+  .hero-copy h1 { font-size: clamp(18px, 6.15vw, 22px); letter-spacing: -1.1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-button.is-playing, .audio-button.is-playing .audio-button-ring,
+  .audio-button.is-playing .audio-visualizer i { animation: none !important; }
+}
+
+/* Dual class + subject selectors for the free question-bank library. */
+.resource-filter-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 0 0 22px;
+}
+.resource-filter-control {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.resource-filter-control span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.resource-filter-control select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 20px 5px 3px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+@media (max-width: 620px) {
+  .resource-filter-selects { grid-template-columns: 1fr; gap: 8px; }
+  .resource-filter-control { min-height: 43px; }
+}
+@media (max-width: 370px) {
+  .top-actions .social-link { display: inline-grid !important; }
 }
