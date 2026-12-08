@@ -5,6 +5,25 @@
   const resources = Array.isArray(window.EV_RESOURCES) ? window.EV_RESOURCES : [];
   const byId = (id) => document.getElementById(id);
 
+  // Keep the full two-row header pinned to the top and reserve exactly its
+  // measured height so page content never slides underneath it.
+  const siteHeader = document.querySelector(".site-header");
+  const syncFixedHeaderSpace = () => {
+    if (!siteHeader || !document.body) return;
+    const headerHeight = Math.ceil(siteHeader.getBoundingClientRect().height);
+    if (headerHeight > 0) {
+      document.documentElement.style.setProperty("--ev-header-height", `${headerHeight}px`);
+      document.body.style.paddingTop = `${headerHeight}px`;
+    }
+  };
+  syncFixedHeaderSpace();
+  if (siteHeader && typeof ResizeObserver !== "undefined") {
+    const headerObserver = new ResizeObserver(syncFixedHeaderSpace);
+    headerObserver.observe(siteHeader);
+  }
+  window.addEventListener("load", syncFixedHeaderSpace, { once: true });
+  window.addEventListener("resize", syncFixedHeaderSpace, { passive: true });
+
   // Theme switcher
   const themeToggle = byId("themeToggle");
   let savedTheme = "light";
