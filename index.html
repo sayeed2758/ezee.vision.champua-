@@ -140,10 +140,60 @@
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Website highlights">
-      <div class="trust-item"><span class="trust-icon">✦</span><span><b>Free Resources</b><small>Open learning access</small></span></div>
-      <div class="trust-item"><span class="trust-icon">▤</span><span><b>Chapter-wise</b><small>Organised for revision</small></span></div>
-      <div class="trust-item"><span class="trust-icon">✓</span><span><b>Exam Focused</b><small>Learn with a purpose</small></span></div>
+
+    <section class="class-hub-section section-grid" id="resources" aria-labelledby="classHubTitle">
+      <div class="class-hub-wrap">
+        <div class="class-hub-heading">
+          <span class="section-kicker">YOUR STUDY MATERIAL LIBRARY</span>
+          <h2 id="classHubTitle">CHOOSE YOUR <span>CLASS</span></h2>
+          <p>Choose your class, select a subject and explore VISTAAR MIQ Series materials.</p>
+        </div>
+        <div class="class-flow-shell" id="classFlowApp">
+          <div class="class-flow-topbar">
+            <div class="flow-breadcrumb" id="flowBreadcrumb" aria-live="polite"><span class="active">CHOOSE CLASS</span></div>
+            <button class="flow-back-button" id="flowBackButton" type="button" hidden><span aria-hidden="true">←</span> Back</button>
+          </div>
+          <div class="flow-content" id="flowContent" aria-live="polite">
+            <div class="class-card-grid">
+              <button class="class-choice-card" type="button"><span>CLASS</span><b>6</b><small>Explore materials</small></button>
+              <button class="class-choice-card" type="button"><span>CLASS</span><b>7</b><small>Explore materials</small></button>
+              <button class="class-choice-card" type="button"><span>CLASS</span><b>8</b><small>Explore materials</small></button>
+              <button class="class-choice-card" type="button"><span>CLASS</span><b>9</b><small>Explore materials</small></button>
+              <button class="class-choice-card" type="button"><span>CLASS</span><b>10</b><small>Explore materials</small></button>
+            </div>
+          </div>
+        </div>
+        <p class="class-hub-footnote"><span>✦</span> FREE LEARNING ACCESS <i></i> CHAPTER-WISE REVISION <i></i> VISTAAR MIQ SERIES</p>
+      </div>
+    </section>
+
+    <section class="pdf-reader-section" id="pdfReaderPage" hidden aria-labelledby="pdfReaderTitle">
+      <div class="pdf-reader-wrap">
+        <div class="pdf-reader-topline">
+          <button class="pdf-back-button" id="pdfBackButton" type="button">← Back to Materials</button>
+          <span class="pdf-reader-brand"><img src="assets/ev-logo.png" alt=""><b>EZEE VISION CHAMPUA</b></span>
+        </div>
+        <div class="pdf-reader-heading">
+          <span class="section-kicker" id="pdfReaderMeta">VISTAAR MIQ SERIES</span>
+          <h2 id="pdfReaderTitle">Study Material</h2>
+          <p id="pdfReaderDescription">Read your study material inside the EZEE VISION CHAMPUA learning library.</p>
+        </div>
+        <div class="pdf-reader-toolbar">
+          <span class="pdf-protection-label"><span>✦</span> WATERMARKED STUDY VIEW</span>
+          <div class="pdf-account-actions">
+            <span class="pdf-user-state" id="pdfUserState">Guest access · View only</span>
+            <button class="pdf-login-button" id="pdfLoginButton" type="button">Sign in to download</button>
+            <button class="pdf-download-button" id="pdfDownloadButton" type="button" hidden>↓ Download Watermarked PDF</button>
+          </div>
+        </div>
+        <div class="pdf-viewer-frame" id="pdfViewerFrame">
+          <iframe id="pdfFrame" title="EZEE VISION CHAMPUA watermarked PDF viewer" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="pdf-watermark-overlay" id="pdfWatermarkOverlay" aria-hidden="true"></div>
+          <div class="pdf-viewer-loading" id="pdfViewerLoading"><span class="loading-spinner"></span><b>Preparing your study material…</b></div>
+        </div>
+        <p class="pdf-reader-footnote">This document is provided for personal study. The watermark identifies the learning resource. Screenshots or external capture cannot be completely prevented by a website viewer.</p>
+        <div class="pdf-reader-notice" id="pdfReaderNotice" role="status" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="about-section section-grid" id="about">
@@ -162,36 +212,6 @@
       </div>
     </section>
 
-    <section class="resources-section" id="resources">
-      <div class="resources-wrap">
-        <div class="section-heading resources-heading">
-          <span class="section-kicker">LEARN · PREPARE · ACHIEVE</span>
-          <h2>Explore <span>Resources</span></h2>
-          <p>Find chapter-wise Most Important Questions and study material.</p>
-        </div>
-
-        <div class="resource-toolbar">
-          <label class="search-box" for="resourceSearch">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="resourceSearch" type="search" placeholder="Search class, subject or chapter..." autocomplete="off">
-          </label>
-          <div class="resource-count" id="resourceCount">0 free resources</div>
-        </div>
-        <div class="resource-filter-selects" id="resourceFilterSelects" aria-label="Filter by class and subject" hidden>
-          <label class="resource-filter-control"><span>CLASS</span><select id="classFilter"><option value="all">All Classes</option></select></label>
-          <label class="resource-filter-control"><span>SUBJECT</span><select id="subjectFilter"><option value="all">All Subjects</option></select></label>
-        </div>
-        <div class="resource-grid" id="resourceGrid" aria-live="polite">
-          <div class="empty-state">
-            <div class="empty-icon">▤</div>
-            <h3>Resources are being added</h3>
-            <p>Our chapter-wise Most Important Questions will appear here as soon as they are published.</p>
-            <span class="empty-note">FREE ACCESS · NO PAYMENT REQUIRED</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="closing-banner">
       <div class="closing-decoration">EV</div>
       <div>
@@ -201,6 +221,27 @@
       <a class="button button-light" href="#resources">Explore Resources <span aria-hidden="true">↗</span></a>
     </section>
   </main>
+
+
+  <div class="signin-modal" id="signInModal" hidden role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+    <div class="signin-backdrop" data-close-signin></div>
+    <div class="signin-dialog">
+      <button class="signin-close" type="button" data-close-signin aria-label="Close sign in">×</button>
+      <span class="signin-mark">EV</span>
+      <span class="section-kicker">STUDENT DOWNLOAD ACCESS</span>
+      <h2 id="signInTitle">Sign in to download</h2>
+      <p class="signin-intro">Use your registered mobile number and password. Downloaded PDFs are watermarked for student accountability.</p>
+      <form id="studentSignInForm" class="student-signin-form">
+        <label for="studentMobile">Mobile number</label>
+        <input id="studentMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number" maxlength="15" required>
+        <label for="studentPassword">Password</label>
+        <input id="studentPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button type="submit" id="studentSignInSubmit">Sign in securely</button>
+      </form>
+      <p class="signin-status" id="signInStatus" role="status" aria-live="polite">Secure sign-in setup is required before downloads can be enabled.</p>
+      <small class="signin-admin-note">Student accounts are created and managed by the institute.</small>
+    </div>
+  </div>
 
   <footer class="site-footer" id="contact">
     <div class="footer-main">
