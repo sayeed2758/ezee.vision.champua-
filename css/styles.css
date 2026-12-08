@@ -479,3 +479,144 @@ h1 span { color: #d39a00; font-weight: 1000; }
 }
 .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 .social-link.is-unconfigured { opacity: .9; }
+
+/* ===== MOBILE OVERFLOW FIX (Update 03) =====
+   Prevent intrinsic text/flex widths from expanding the page beyond the phone viewport. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body { min-width: 0; }
+img, svg { max-width: 100%; }
+
+@media (max-width: 620px) {
+  .site-header,
+  .top-strip,
+  .top-strip-inner,
+  .brand-row,
+  .brand-inner,
+  main,
+  .hero,
+  .hero-inner,
+  .hero-copy,
+  .hero-art {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .top-strip-inner,
+  .brand-inner { overflow: hidden; }
+  .top-links { flex: 1 1 auto; min-width: 0; gap: clamp(9px, 3.2vw, 17px); }
+  .top-links a { white-space: nowrap; }
+  .top-actions { flex: 0 0 auto; min-width: 0; }
+
+  .brand-inner { gap: 5px; }
+  .brand { flex: 1 1 auto; min-width: 0; max-width: calc(100% - 78px); }
+  .brand-copy { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+  .brand-name { max-width: 100%; font-size: clamp(10px, 3.55vw, 14px); letter-spacing: -.55px; }
+  .brand-tag { white-space: nowrap; font-size: clamp(5.5px, 1.65vw, 7px); letter-spacing: clamp(1px, .4vw, 1.6px); }
+  .brand-actions { flex: 0 0 auto; }
+
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-copy { justify-self: stretch; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+  .admission-ticker {
+    display: flex;
+    width: 100%;
+    max-width: 410px;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  .admission-topline, .admission-marquee { min-width: 0; max-width: 100%; }
+  .eyebrow { max-width: 100%; justify-content: center; white-space: normal; text-align: center; }
+  .hero-copy h1 {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    font-size: clamp(17px, 5.35vw, 23px);
+    letter-spacing: -.85px;
+    line-height: 1.12;
+  }
+  .audio-intro-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 5px;
+  }
+  .handwritten {
+    flex: 0 1 220px;
+    min-width: 0;
+    max-width: 220px;
+    font-size: clamp(13px, 3.7vw, 17px);
+    line-height: 1.22;
+    overflow-wrap: normal;
+  }
+  .dotted-arrow-svg {
+    flex: 0 1 44px;
+    width: 44px;
+    min-width: 30px;
+    max-width: 44px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .audio-button { flex: 0 0 59px; width: 59px; height: 59px; }
+  .speaker-icon { width: 26px; height: 26px; }
+  .hero-description { width: 100%; max-width: 550px; min-width: 0; overflow-wrap: break-word; }
+  .hero-buttons {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: stretch;
+  }
+  .hero-buttons .button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .hero-motto { width: 100%; max-width: 100%; min-width: 0; gap: clamp(7px, 2.5vw, 12px); letter-spacing: clamp(1.5px, .7vw, 3px); }
+  .hero-art { min-width: 0; overflow: hidden; }
+  .book-stack { transform: scale(.86) rotate(-5deg); transform-origin: center center; }
+  .trust-strip { width: calc(100% - 32px); max-width: 100%; min-width: 0; margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 370px) {
+  .top-links { gap: 8px; }
+  .top-links a { font-size: 9.5px; }
+  .top-actions { gap: 1px; }
+  .brand { max-width: calc(100% - 70px); }
+  .brand-logo { width: 37px; height: 37px; }
+  .brand-name { font-size: 10px; letter-spacing: -.6px; }
+  .brand-tag { font-size: 5.2px; letter-spacing: .9px; }
+  .brand-actions { gap: 4px; }
+  .header-icon-btn, .menu-toggle { width: 30px; height: 30px; }
+  .hero { padding-left: 12px; padding-right: 12px; }
+  .hero-copy h1 { font-size: clamp(16px, 5.15vw, 19px); letter-spacing: -.8px; }
+  .handwritten { flex-basis: 190px; max-width: 190px; font-size: 12.5px; }
+  .dotted-arrow-svg { flex-basis: 34px; width: 34px; min-width: 27px; }
+  .audio-button { flex-basis: 55px; width: 55px; height: 55px; }
+  .hero-motto { gap: 6px; font-size: 9px; letter-spacing: 1.5px; }
+}
