@@ -836,3 +836,141 @@ html { scroll-padding-top: 145px; }
 @media (max-width: 370px) {
   .top-actions .social-link { display: inline-grid !important; }
 }
+
+
+/* ===== UPDATE 05: REFINED TYPOGRAPHY, PINNED HEADER & POLISHED TAPS ===== */
+:root { --ev-header-height: 152px; }
+html { scroll-padding-top: calc(var(--ev-header-height, 152px) + 14px); }
+body { padding-top: 152px; }
+.site-header {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  width: 100%;
+  z-index: 1200;
+  transform: translateZ(0);
+  background: rgba(250, 247, 239, .97);
+  box-shadow: 0 4px 18px rgba(34, 29, 17, .075);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.dark-theme .site-header { background: rgba(17, 20, 27, .97); }
+
+/* Keep the heading confidently bold but crisp and readable. */
+.brand-name,
+.brand-name b { font-weight: 800 !important; }
+.hero-copy h1 {
+  font-family: 'Montserrat', 'DM Sans', system-ui, sans-serif;
+  font-weight: 800 !important;
+  letter-spacing: -1.35px;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0;
+  line-height: 1.12;
+}
+.hero-copy h1 span { font-weight: 800 !important; }
+
+/* The social shortcuts share one visual language: soft colour, clear line icon,
+   generous hit area, and a restrained press response. */
+.top-actions .social-link {
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(20, 30, 20, .055);
+  transition: transform .18s ease, background-color .18s ease,
+              border-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+.top-actions .whatsapp-social {
+  color: #087e49;
+  background: #edf9f1;
+  border-color: rgba(8, 126, 73, .18);
+}
+.top-actions .telegram-social {
+  color: #1385bd;
+  background: #eff8fd;
+  border-color: rgba(19, 133, 189, .18);
+}
+.top-actions .social-link svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.top-actions .social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(20, 30, 20, .11);
+}
+.top-actions .whatsapp-social:active,
+.top-actions .telegram-social:active,
+.icon-button:active,
+.header-icon-btn:active,
+.button:active,
+.audio-button:active {
+  transform: scale(.96);
+}
+.top-actions .whatsapp-social:hover { background: #e2f6e9; }
+.top-actions .telegram-social:hover { background: #e1f2fb; }
+
+/* Tap targets should respond like controls, not select their label text. Keep
+   normal paragraph and heading text selectable for reading/copying. */
+a, button, .icon-button, .header-icon-btn, .button, .admission-ticker,
+.resource-card-actions, .mobile-menu a, .footer-phone, .footer-social {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(217, 157, 0, .5);
+  outline-offset: 3px;
+}
+.button, .icon-button, .header-icon-btn, .audio-button, .open-resource,
+.download-resource, .mobile-menu a, .footer-phone, .footer-social {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease,
+              border-color .18s ease, color .18s ease;
+}
+
+@media (max-width: 620px) {
+  body { padding-top: 126px; }
+  .top-strip-inner, .brand-inner { padding-left: 16px; padding-right: 16px; }
+  .top-strip-inner { min-height: 48px; }
+  .brand-inner { min-height: 78px; }
+  .hero-copy h1 {
+    font-size: clamp(22px, 6.65vw, 27px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -1.15px;
+    white-space: nowrap;
+    text-shadow: none !important;
+  }
+  .hero-copy h1 span { font-weight: 800 !important; }
+  .brand-name { font-size: clamp(11px, 3.65vw, 15px); letter-spacing: -.45px; }
+  .top-actions { gap: 7px; }
+  .top-actions .social-link { width: 34px; height: 34px; }
+  .top-actions .social-link svg { width: 19px; height: 19px; }
+  .top-actions .social-link:active { transform: scale(.94); }
+}
+@media (max-width: 390px) {
+  .top-strip-inner, .brand-inner { padding-left: 12px; padding-right: 12px; }
+  .top-links { gap: 10px; }
+  .top-links a { font-size: 10px; }
+  .top-actions { gap: 5px; }
+  .top-actions .social-link { width: 31px; height: 31px; }
+  .top-actions .social-link svg { width: 17px; height: 17px; }
+  .brand { gap: 6px; }
+  .brand-logo { width: 47px; height: 47px; }
+  .brand-name { font-size: 11px; }
+  .brand-tag { font-size: 6.5px; letter-spacing: 1.25px; }
+  .hero-copy h1 { font-size: clamp(21px, 6.3vw, 24.5px) !important; letter-spacing: -1.1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
