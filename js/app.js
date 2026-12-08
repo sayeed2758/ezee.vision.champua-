@@ -128,34 +128,55 @@
     introButton.title = "Audio playback is not supported in this browser";
   }
 
-  // Resource library and filters
+  // Resource library: class-wise + subject-wise filters and search.
   const resourceGrid = byId("resourceGrid");
-  const filterRow = byId("filterRow");
+  const filterSelects = byId("resourceFilterSelects");
+  const classSelect = byId("classFilter");
+  const subjectSelect = byId("subjectFilter");
   const searchInput = byId("resourceSearch");
   const resourceCount = byId("resourceCount");
-  let activeFilter = "all";
+  let activeClass = "all";
+  let activeSubject = "all";
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
   const safeFilePath = (path) => {
     const value = String(path || "").trim();
-    if (!value || /^(?:javascript:|data:|https?:\/\/)/i.test(value)) return "";
+    if (!value || /^(?:javascript:|data:|vbscript:|\/\/)/i.test(value)) return "";
+    if (/^https:\/\//i.test(value)) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.href : "";
+      } catch (_) { return ""; }
+    }
     return value.replace(/^\/+/, "");
   };
 
   const validResources = resources.filter((item) => item && item.title && item.file && safeFilePath(item.file));
-  const classes = [...new Set(validResources.map((item) => item.className).filter(Boolean))];
-  if (validResources.length && filterRow) {
-    filterRow.hidden = false;
-    classes.forEach((className) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "filter-chip";
-      chip.dataset.filter = className;
-      chip.textContent = className;
-      filterRow.appendChild(chip);
+  const fillSelect = (select, values, allLabel) => {
+    if (!select) return;
+    const current = select.value || "all";
+    select.innerHTML = `<option value="all">${allLabel}</option>`;
+    values.forEach((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
     });
+    select.value = values.includes(current) ? current : "all";
+  };
+  const updateSubjectOptions = () => {
+    const scoped = activeClass === "all" ? validResources : validResources.filter((item) => item.className === activeClass);
+    const subjects = [...new Set(scoped.map((item) => item.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    fillSelect(subjectSelect, subjects, "All Subjects");
+    activeSubject = subjectSelect?.value || "all";
+  };
+  if (validResources.length && filterSelects) {
+    filterSelects.hidden = false;
+    const classes = [...new Set(validResources.map((item) => item.className).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    fillSelect(classSelect, classes, "All Classes");
+    updateSubjectOptions();
   }
 
   const cardHTML = (item) => {
@@ -165,15 +186,16 @@
     const desc = escapeHTML(item.description || "Free chapter-wise study resource.");
     const title = escapeHTML(item.title);
     const escapedFile = escapeHTML(file);
+    const isExternalFile = /^https:\/\//i.test(file);
+    const fileActions = isExternalFile
+      ? `<a class="open-resource external-resource" href="${escapedFile}" target="_blank" rel="noopener noreferrer">Open PDF / Drive ↗</a>`
+      : `<a class="open-resource" href="${escapedFile}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a class="download-resource" href="${escapedFile}" download>↓ Download</a>`;
     return `<article class="resource-card">
       <div class="resource-card-top"><span class="resource-type">${type}</span><span class="free-tag">FREE</span></div>
       <h3>${title}</h3>
       <div class="resource-meta">${meta || "EZEE VISION CHAMPUA"}</div>
       <p class="resource-description">${desc}</p>
-      <div class="resource-card-actions">
-        <a class="open-resource" href="${escapedFile}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
-        <a class="download-resource" href="${escapedFile}" download>↓ Download</a>
-      </div>
+      <div class="resource-card-actions">${fileActions}</div>
     </article>`;
   };
 
@@ -181,9 +203,10 @@
     if (!resourceGrid) return;
     const query = (searchInput?.value || "").trim().toLowerCase();
     const filtered = validResources.filter((item) => {
-      const matchesFilter = activeFilter === "all" || item.className === activeFilter;
+      const matchesClass = activeClass === "all" || item.className === activeClass;
+      const matchesSubject = activeSubject === "all" || item.subject === activeSubject;
       const searchable = [item.title, item.className, item.subject, item.chapter, item.type, item.description].join(" ").toLowerCase();
-      return matchesFilter && searchable.includes(query);
+      return matchesClass && matchesSubject && searchable.includes(query);
     });
     if (resourceCount) resourceCount.textContent = `${filtered.length} free resource${filtered.length === 1 ? "" : "s"}`;
     if (!validResources.length) {
@@ -192,14 +215,16 @@
     }
     resourceGrid.innerHTML = filtered.length
       ? filtered.map(cardHTML).join("")
-      : `<div class="no-results">No resources match your search. Try another chapter or class.</div>`;
+      : `<div class="no-results">No resources match your filters. Try another class, subject or chapter.</div>`;
   };
 
-  filterRow?.addEventListener("click", (event) => {
-    const chip = event.target.closest("button[data-filter]");
-    if (!chip) return;
-    activeFilter = chip.dataset.filter;
-    filterRow.querySelectorAll(".filter-chip").forEach((button) => button.classList.toggle("active", button === chip));
+  classSelect?.addEventListener("change", () => {
+    activeClass = classSelect.value;
+    updateSubjectOptions();
+    renderResources();
+  });
+  subjectSelect?.addEventListener("change", () => {
+    activeSubject = subjectSelect.value;
     renderResources();
   });
   searchInput?.addEventListener("input", renderResources);

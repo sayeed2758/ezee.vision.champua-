@@ -1,21 +1,22 @@
 /*
-  ADD YOUR FREE PDF RESOURCES HERE.
+  ADD CLASS-WISE + SUBJECT-WISE MOST IMPORTANT QUESTIONS PDFs HERE.
 
-  Copy the example object below into the array and replace its details.
-  Put the actual PDF inside assets/resources/.
-  Keep file paths relative to index.html.
+  RECOMMENDED STORAGE: upload PDFs to Google Drive, set each PDF to
+  General access -> Anyone with the link -> Viewer, then paste its share URL
+  in the `file` field below. This keeps PDFs outside the Vercel website bundle.
 
-  Example:
+  Example item:
   {
-    id: "class-9-history-chapter-1-miq",
+    id: "class-9-social-science-history-chapter-1",
     title: "Most Important Questions",
     className: "Class 9",
     subject: "Social Science",
-    chapter: "Chapter 1 — Your Chapter Name",
+    chapter: "Chapter 1 — The French Revolution",
     type: "Most Important Questions",
     description: "Chapter-wise important questions with answers.",
-    file: "assets/resources/class-9-history-chapter-1-miq.pdf",
-    featured: true
+    file: "https://drive.google.com/file/d/PASTE_FILE_ID/view?usp=sharing"
   }
+
+  Add one object per PDF. `file` accepts a local file path or an HTTPS share URL.
 */
 window.EV_RESOURCES = [];

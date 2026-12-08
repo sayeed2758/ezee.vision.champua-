@@ -1,16 +1,19 @@
 /*
   WEBSITE SETTINGS — EZEE VISION CHAMPUA
-  Add the final contact details here when available.
-  WhatsApp number must include country code and digits only, e.g. 919876543210.
-  Or provide a complete WhatsApp link under socialLinks.whatsapp.
-  Put your recorded introduction at assets/audio/intro.mp3.
+  Intro recording: assets/audio/intro.mp3
+  WhatsApp number format: country code + number, digits only.
 */
 window.EV_CONFIG = {
   introAudio: "assets/audio/intro.mp3",
-  whatsappNumber: "",
+  whatsappNumber: "918917225693",
+  contacts: [
+    { label: "Primary Contact", phone: "+918917225693" },
+    { label: "Contact 2", phone: "+919124478453" },
+    { label: "Contact 3", phone: "+917749916815" }
+  ],
   socialLinks: {
     whatsapp: "",
-    telegram: ""
+    telegram: "https://t.me/ezeevisionchampua"
   },
-  admissionMessage: "Assalamu alaikum, I want to know about offline classes for Classes 5th to 12th."
+  admissionMessage: "Assalamu alaikum, I want to know about EZEE VISION CHAMPUA offline classes for Classes 5th to 12th."
 };
