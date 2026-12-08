@@ -1,22 +1,35 @@
 /*
-  ADD CLASS-WISE + SUBJECT-WISE MOST IMPORTANT QUESTIONS PDFs HERE.
+  CLASS-WISE VISTAAR MIQ MATERIAL CATALOGUE
+  Add one item per chapter/resource. Keep PDFs in the institute's private Google Drive folder.
+  The Cloudflare Worker reads files using its service account and stamps every page.
 
-  RECOMMENDED STORAGE: upload PDFs to Google Drive, set each PDF to
-  General access -> Anyone with the link -> Viewer, then paste its share URL
-  in the `file` field below. This keeps PDFs outside the Vercel website bundle.
-
-  Example item:
+  AVAILABLE MATERIAL EXAMPLE:
   {
-    id: "class-9-social-science-history-chapter-1",
+    id: "class-8-sst-chapter-1",
+    className: "Class 8",
+    subject: "SST", // accepted: SST, Social Science, Science, Mathematics
+    series: "VISTAAR MIQ Series",
+    chapter: "Chapter 1 — chapter title",
     title: "Most Important Questions",
-    className: "Class 9",
-    subject: "Social Science",
-    chapter: "Chapter 1 — The French Revolution",
-    type: "Most Important Questions",
-    description: "Chapter-wise important questions with answers.",
-    file: "https://drive.google.com/file/d/PASTE_FILE_ID/view?usp=sharing"
+    fileId: "GOOGLE_DRIVE_FILE_ID",
+    status: "available",
+    description: "Chapter-wise VISTAAR MIQ study material."
   }
 
-  Add one object per PDF. `file` accepts a local file path or an HTTPS share URL.
+  COMING SOON EXAMPLE:
+  {
+    id: "class-8-sst-chapter-2",
+    className: "Class 8",
+    subject: "SST",
+    series: "VISTAAR MIQ Series",
+    chapter: "Chapter 2 — chapter title",
+    title: "Most Important Questions",
+    status: "coming-soon"
+  }
+
+  IMPORTANT:
+  - Use fileId, not a public Google Drive URL.
+  - Share your private Drive folder with the Worker service-account email as Viewer.
+  - Do not enable "Anyone with the link" when using the secure Worker.
 */
 window.EV_RESOURCES = [];
