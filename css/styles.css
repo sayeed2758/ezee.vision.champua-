@@ -1220,3 +1220,358 @@ body:not(.dark-theme) {
   }
   .button-primary::after { display: none; }
 }
+
+
+/* ================================================================
+   VISTAAR SERIES — THREE SUBJECT BOOK SHOWCASE (UPDATE 07)
+   Replaces the single decorative book mockup beneath the hero motto.
+   ================================================================ */
+.hero-art.vistaar-showcase {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 10px auto 0;
+  padding: 0;
+  display: block;
+  overflow: visible;
+  isolation: isolate;
+}
+.hero-art.vistaar-showcase::before { display: none; }
+.vistaar-stage {
+  position: relative;
+  width: min(100%, 650px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 34px) clamp(13px, 2.5vw, 25px) 19px;
+  overflow: hidden;
+  border: 1px solid rgba(225, 188, 91, .62);
+  border-radius: 24px;
+  color: #f8f3e7;
+  background:
+    radial-gradient(ellipse at 50% 2%, rgba(214, 166, 54, .25), transparent 37%),
+    radial-gradient(ellipse at 7% 75%, rgba(19, 89, 132, .26), transparent 40%),
+    radial-gradient(ellipse at 93% 70%, rgba(104, 59, 145, .24), transparent 42%),
+    linear-gradient(145deg, #080d1b 0%, #101a30 46%, #050a15 100%);
+  box-shadow: 0 26px 65px rgba(3, 9, 24, .27), inset 0 1px 0 rgba(255,255,255,.10), inset 0 -22px 55px rgba(0,0,0,.2);
+  isolation: isolate;
+}
+.vistaar-stage::before,
+.vistaar-stage::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.vistaar-stage::before {
+  inset: 8px;
+  border: 1px solid rgba(237, 197, 100, .25);
+  border-radius: 17px;
+}
+.vistaar-stage::after {
+  inset: 0;
+  opacity: .18;
+  background-image: linear-gradient(115deg, transparent 0 46%, rgba(255,255,255,.14) 49%, transparent 52% 100%);
+  background-size: 240% 100%;
+  animation: vistaar-stage-glint 12s ease-in-out infinite;
+}
+.vistaar-stage-glow {
+  position: absolute;
+  width: 60%;
+  height: 150px;
+  top: 38%;
+  left: 20%;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(218, 166, 52, .15);
+  filter: blur(55px);
+  animation: vistaar-glow-breathe 7s ease-in-out infinite alternate;
+}
+.vistaar-stage-heading { position: relative; z-index: 1; text-align: center; }
+.vistaar-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e7c56c;
+  font-size: clamp(7px, 1vw, 9px);
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+.vistaar-overline i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #f3c64f;
+  box-shadow: 0 0 12px rgba(243,198,79,.8);
+}
+.vistaar-stage-heading h2 {
+  margin: 9px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  color: #fff;
+  font-size: clamp(21px, 3.5vw, 34px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: .035em;
+  text-shadow: 0 2px 18px rgba(0,0,0,.4);
+}
+.vistaar-stage-heading h2 span {
+  color: #f2cb64;
+  font-size: .72em;
+  letter-spacing: .17em;
+}
+.vistaar-stage-heading h2 strong { font-weight: 900; }
+.vistaar-series-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(17px, 2.6vw, 24px);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.vistaar-series-name b {
+  color: #f5d477;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .48em;
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+.vistaar-stage-caption {
+  margin: 7px 0 0;
+  color: rgba(237, 232, 220, .68);
+  font-size: clamp(6px, .95vw, 8px);
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.vistaar-books {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  margin: clamp(20px, 3vw, 30px) auto 5px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  justify-items: center;
+  gap: clamp(7px, 2vw, 18px);
+  perspective: 1100px;
+}
+.vistaar-book {
+  position: relative;
+  width: min(100%, 174px);
+  min-width: 0;
+  aspect-ratio: .665;
+  transform-style: preserve-3d;
+  animation: vistaar-book-float 5.8s ease-in-out infinite;
+  filter: drop-shadow(0 17px 13px rgba(0,0,0,.45));
+}
+.vistaar-book:nth-child(1) { animation-delay: -.8s; transform: translateY(8px) rotate(-5deg); }
+.vistaar-book:nth-child(2) { animation-delay: -2.6s; transform: translateY(-9px) rotate(1deg); }
+.vistaar-book:nth-child(3) { animation-delay: -1.7s; transform: translateY(4px) rotate(5deg); }
+.vistaar-book-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 8% 8% 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(245, 199, 78, .95);
+  border-radius: 5px 9px 9px 5px;
+  color: #fff;
+  text-align: center;
+  box-shadow: inset 4px 0 8px rgba(255,255,255,.08), inset -5px 0 12px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.13);
+  transform: rotateY(-5deg);
+}
+.vistaar-book-cover::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(248, 219, 139, .52);
+  border-radius: 2px 5px 5px 2px;
+  pointer-events: none;
+}
+.vistaar-book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7px;
+  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(255,255,255,.28), rgba(0,0,0,.18));
+  pointer-events: none;
+}
+.vistaar-book-social .vistaar-book-cover {
+  background:
+    radial-gradient(circle at 75% 32%, rgba(220,177,70,.25), transparent 31%),
+    linear-gradient(150deg, #123b63 0%, #071b3d 53%, #071326 100%);
+}
+.vistaar-book-science .vistaar-book-cover {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(45,210,222,.25), transparent 34%),
+    linear-gradient(150deg, #064957 0%, #07314a 52%, #061b30 100%);
+}
+.vistaar-book-maths .vistaar-book-cover {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(171,121,238,.24), transparent 35%),
+    linear-gradient(150deg, #38245e 0%, #1c1949 54%, #0a1029 100%);
+}
+.vistaar-book-topline {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 4px 2px;
+  color: #151927;
+  background: linear-gradient(90deg, #f1d06f, #fff0b1, #d9a938);
+  font-size: clamp(5px, .85vw, 7px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.vistaar-cover-series {
+  position: relative;
+  z-index: 1;
+  margin-top: 7%;
+  color: #f4d77f;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(10px, 1.75vw, 15px);
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+.vistaar-cover-series b {
+  display: block;
+  margin-top: -2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .43em;
+  letter-spacing: .34em;
+}
+.vistaar-cover-art {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 31%;
+  min-height: 38px;
+  margin: 3% auto 1%;
+  color: #e9c76c;
+  overflow: visible;
+  filter: drop-shadow(0 0 7px rgba(245,207,103,.24));
+}
+.vistaar-book-science .vistaar-cover-art { color: #78e5e9; }
+.vistaar-book-maths .vistaar-cover-art { color: #d3b7ff; }
+.vistaar-subject-name {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  color: #fff;
+  font-size: clamp(10px, 1.7vw, 16px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 7px rgba(0,0,0,.55);
+}
+.vistaar-book-descriptor {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  color: rgba(255,255,255,.76);
+  font-size: clamp(4px, .72vw, 6px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.vistaar-book-brand {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: 1px solid rgba(245,213,131,.6);
+  color: #f5d783;
+  font-size: clamp(4px, .7vw, 6px);
+  font-weight: 900;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.vistaar-book-floor {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.7);
+  filter: blur(9px);
+  transform: rotate(-2deg);
+}
+.vistaar-book:nth-child(2) .vistaar-book-floor { bottom: -15px; opacity: .8; }
+.vistaar-stage-footer {
+  position: relative;
+  z-index: 1;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: rgba(244,239,224,.75);
+  font-size: clamp(6px, .9vw, 8px);
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.vistaar-stage-footer i { width: 4px; height: 4px; border-radius: 50%; background: #e7bd4f; }
+.vistaar-footer-star { color: #f1cb66; font-size: 13px; }
+@keyframes vistaar-book-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+@keyframes vistaar-stage-glint {
+  0%, 65%, 100% { background-position: 170% 0; opacity: .07; }
+  80% { background-position: -40% 0; opacity: .25; }
+}
+@keyframes vistaar-glow-breathe {
+  from { opacity: .55; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+@media (min-width: 901px) {
+  .hero-inner { grid-template-columns: minmax(0, .93fr) minmax(430px, 1.07fr); gap: 38px; }
+  .hero-art.vistaar-showcase { align-self: center; }
+}
+@media (max-width: 900px) {
+  .hero-art.vistaar-showcase { min-height: 0; margin-top: 25px; }
+  .vistaar-stage { width: min(100%, 630px); }
+}
+@media (max-width: 620px) {
+  .hero-art.vistaar-showcase { min-height: 0; margin: 22px auto 0; }
+  .vistaar-stage { padding: 23px 13px 17px; border-radius: 20px; }
+  .vistaar-stage::before { inset: 6px; border-radius: 14px; }
+  .vistaar-stage-heading h2 { font-size: clamp(20px, 6vw, 27px); }
+  .vistaar-series-name { margin-top: 7px; font-size: 19px; }
+  .vistaar-stage-caption { letter-spacing: .13em; font-size: 6px; }
+  .vistaar-books { gap: 8px; margin-top: 23px; }
+  .vistaar-book { width: 100%; max-width: 128px; }
+  .vistaar-book:nth-child(1) { transform: rotate(-4deg) translateY(7px); }
+  .vistaar-book:nth-child(2) { transform: rotate(0) translateY(-5px); }
+  .vistaar-book:nth-child(3) { transform: rotate(4deg) translateY(6px); }
+  .vistaar-book-topline { font-size: clamp(4px, 1.15vw, 6px); padding: 3px 1px; }
+  .vistaar-cover-series { font-size: clamp(9px, 2.8vw, 13px); }
+  .vistaar-cover-art { min-height: 31px; height: 29%; }
+  .vistaar-subject-name { font-size: clamp(9px, 2.8vw, 13px); }
+  .vistaar-book-descriptor { font-size: clamp(3.6px, .95vw, 5px); margin-top: 4px; }
+  .vistaar-book-brand { font-size: clamp(3.5px, .9vw, 5px); letter-spacing: .04em; }
+  .vistaar-stage-footer { margin-top: 22px; gap: 6px; font-size: 6px; letter-spacing: .12em; }
+}
+@media (max-width: 370px) {
+  .vistaar-stage { padding-left: 9px; padding-right: 9px; }
+  .vistaar-books { gap: 5px; }
+  .vistaar-stage-heading h2 { font-size: 19px; }
+  .vistaar-stage-footer { letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vistaar-stage::after, .vistaar-stage-glow, .vistaar-book { animation: none !important; }
+}
