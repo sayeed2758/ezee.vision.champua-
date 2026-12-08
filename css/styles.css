@@ -286,3 +286,196 @@ h1 span { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ==========================================================
+   EZEE VISION CHAMPUA — COMPACT PREMIUM HEADER + HERO UPDATE
+   Based on the supplied Score Mantra mobile reference.
+   ========================================================== */
+:root {
+  --gold: #d8a000;
+  --gold-bright: #ffc400;
+  --red: #ff4149;
+  --green: #07864b;
+}
+html { scroll-padding-top: 105px; }
+.site-header { box-shadow: 0 5px 18px rgba(30,25,10,.035); }
+.top-strip-inner { min-height: 50px; }
+.top-links { gap: 24px; }
+.top-links a { color: var(--ink); font-size: 13px; font-weight: 700; }
+.top-actions { gap: 8px; }
+.top-actions .icon-button { width: 38px; height: 38px; }
+.top-actions .social-link { border: 0; background: transparent; }
+.top-actions .social-link svg { width: 21px; height: 21px; }
+.whatsapp-social { color: #202020; }
+.telegram-social { color: #202020; }
+.brand-inner { min-height: 82px; gap: 12px; }
+.brand { gap: 9px; flex: 1 1 auto; min-width: 0; }
+.brand-logo { width: 59px; height: 59px; flex: 0 0 auto; }
+.brand-copy { min-width: 0; }
+.brand-name {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(15px, 1.75vw, 22px);
+  line-height: 1;
+  font-weight: 1000;
+  letter-spacing: -.9px;
+  color: #151515;
+  text-transform: uppercase;
+}
+.brand-name b { color: #c58e00; font-weight: 1000; }
+.brand-tag { margin-top: 5px; font-size: 8px; letter-spacing: 2.35px; font-weight: 800; }
+.brand-actions { gap: 8px; flex: 0 0 auto; }
+.header-icon-btn, .menu-toggle {
+  width: 41px;
+  height: 41px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(47,43,34,.13);
+  border-radius: 13px;
+  background: rgba(255,255,255,.28);
+  color: #171717;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.header-icon-btn:hover, .menu-toggle:hover { border-color: rgba(202,151,0,.55); background: rgba(255,255,255,.7); transform: translateY(-1px); }
+.header-icon-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu-toggle { display: inline-grid; }
+.menu-toggle svg { width: 21px; height: 21px; }
+.mobile-menu { padding: 7px 18px 13px; }
+
+.hero { padding-top: 48px; }
+.hero-inner { align-items: start; }
+.hero-copy { padding-top: 0; }
+.admission-ticker {
+  position: relative;
+  width: min(100%, 440px);
+  min-height: 60px;
+  margin: 0 auto 23px;
+  padding: 7px 38px 7px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(183,135,0,.31);
+  border-radius: 13px;
+  color: #242016;
+  background: linear-gradient(100deg, rgba(255,255,255,.64), rgba(255,242,196,.65), rgba(255,255,255,.57));
+  box-shadow: 0 7px 21px rgba(152,115,18,.07);
+  text-align: left;
+}
+.admission-ticker::before { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.55); border-radius: 10px; pointer-events: none; }
+.admission-topline { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; color: #886400; font-size: 8px; font-weight: 1000; letter-spacing: 1.8px; }
+.admission-topline i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 0 4px rgba(255,196,0,.13); }
+.admission-marquee { position: relative; z-index: 1; display: block; overflow: hidden; white-space: nowrap; color: #1b1a18; font-size: 12px; line-height: 1.3; font-weight: 900; }
+.admission-marquee span { display: inline-block; min-width: max-content; padding-left: 100%; animation: admission-marquee 18s linear infinite; }
+.admission-ticker:hover .admission-marquee span { animation-play-state: paused; }
+.admission-arrow { position: absolute; z-index: 2; right: 13px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; color: #fff; background: #c79300; font-size: 15px; font-weight: 900; box-shadow: 0 3px 9px rgba(160,116,0,.2); }
+@keyframes admission-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.eyebrow { padding: 8px 15px; font-size: 13px; font-weight: 800; }
+.eyebrow-dot { width: 8px; height: 8px; }
+h1 {
+  width: 100%;
+  margin: 24px auto 5px;
+  white-space: nowrap;
+  font-size: clamp(28px, 3.9vw, 55px);
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+  font-weight: 1000;
+  color: #151515;
+  text-transform: uppercase;
+}
+h1 span { color: #d39a00; font-weight: 1000; }
+.audio-intro-row { min-height: 104px; gap: 7px; margin-top: 3px; }
+.handwritten { font-size: clamp(18px, 2.05vw, 26px); line-height: 1.25; }
+.dotted-arrow-svg { width: 92px; height: 48px; flex: 0 0 92px; overflow: visible; margin: 0 -3px 3px; }
+.arrow-path, .arrow-head { fill: none; stroke: #b88400; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 5; }
+.arrow-path { animation: arrow-flow 1.8s linear infinite; }
+.arrow-head { stroke-dasharray: none; animation: arrow-nudge 1.8s ease-in-out infinite; }
+@keyframes arrow-flow { to { stroke-dashoffset: -20; } }
+@keyframes arrow-nudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4px,3px); } }
+.audio-button {
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(183,132,0,.28);
+  color: #080808;
+  background: radial-gradient(circle at 34% 27%, #ffd943, #ffbf00 68%, #e4a900 100%);
+  box-shadow: 0 0 0 8px rgba(255,193,0,.10), 0 12px 30px rgba(198,144,0,.22);
+}
+.audio-button::before { inset: -9px; border: 1px solid rgba(189,139,0,.36); }
+.audio-button:hover { transform: scale(1.045); box-shadow: 0 0 0 11px rgba(255,193,0,.12), 0 15px 34px rgba(198,144,0,.25); }
+.speaker-icon { width: 32px; height: 32px; fill: #080808; stroke: #080808; stroke-width: 1.5; }
+.audio-button.is-playing { animation: audio-pulse 1.6s ease-in-out infinite; }
+.audio-button.is-playing .speaker-icon { transform: scale(1.06); }
+.audio-button-ring { position: absolute; inset: -14px; border: 1px solid rgba(211,160,0,.18); border-radius: 50%; pointer-events: none; }
+.audio-status { min-height: 0; }
+.hero-description { margin-top: 12px; }
+.button-primary { background: #ff4149; }
+.button-secondary { border-width: 1.7px; }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 42px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2px; }
+  .hero-copy { width: 100%; max-width: 690px; margin: auto; }
+  .hero-art { margin-top: 7px; }
+}
+@media (max-width: 620px) {
+  html { scroll-padding-top: 112px; }
+  .top-strip-inner { min-height: 43px; padding-left: 16px; padding-right: 14px; }
+  .top-links { gap: 17px; }
+  .top-links a { font-size: 11px; font-weight: 700; }
+  .top-actions { gap: 3px; }
+  .top-actions .icon-button { width: 31px; height: 31px; }
+  .top-actions .icon-button svg { width: 17px; height: 17px; }
+  .top-actions .social-link svg { width: 19px; height: 19px; }
+  .brand-inner { min-height: 68px; padding-left: 13px; padding-right: 13px; gap: 5px; }
+  .brand { gap: 6px; }
+  .brand-logo { width: 45px; height: 45px; }
+  .brand-name { font-size: clamp(11px, 3.8vw, 15px); font-weight: 1000; letter-spacing: -.55px; }
+  .brand-tag { margin-top: 4px; font-size: 6.5px; letter-spacing: 1.65px; }
+  .brand-actions { gap: 5px; }
+  .header-icon-btn, .menu-toggle { width: 34px; height: 34px; border-radius: 11px; }
+  .header-icon-btn svg, .menu-toggle svg { width: 18px; height: 18px; }
+  .mobile-menu { padding: 7px 15px 12px; }
+  .mobile-menu a { padding: 10px 2px; font-size: 12px; }
+  .hero { padding: 30px 16px 31px; }
+  .admission-ticker { width: min(100%, 410px); min-height: 55px; margin-bottom: 19px; padding-left: 12px; }
+  .admission-topline { font-size: 7px; letter-spacing: 1.55px; }
+  .admission-marquee { font-size: 11px; }
+  .admission-arrow { right: 10px; width: 21px; height: 21px; }
+  .eyebrow { padding: 7px 12px; font-size: 10.5px; }
+  h1 { margin-top: 21px; font-size: clamp(20px, 6.55vw, 29px); letter-spacing: -1.45px; }
+  .audio-intro-row { min-height: 85px; gap: 4px; margin-top: 5px; }
+  .handwritten { max-width: 225px; font-size: clamp(14px, 4vw, 18px); line-height: 1.24; }
+  .dotted-arrow-svg { width: 59px; height: 38px; flex-basis: 59px; margin-left: -4px; margin-right: -4px; }
+  .audio-button { width: 65px; height: 65px; }
+  .speaker-icon { width: 28px; height: 28px; }
+  .audio-button-ring { inset: -11px; }
+  .hero-description { max-width: 550px; margin: 12px auto 22px; font-size: 16px; line-height: 1.55; }
+  .hero-buttons { gap: 10px; }
+  .button { min-height: 52px; font-size: 13px; border-radius: 12px; }
+  .hero-motto { margin-top: 31px; gap: 12px; font-size: 10px; letter-spacing: 3px; }
+  .hero-art { min-height: 310px; margin-top: 10px; }
+  .hero-art .orbit-one { width: 300px; }
+  .hero-art .orbit-two { height: 310px; }
+}
+@media (max-width: 370px) {
+  .top-strip-inner { padding-left: 12px; padding-right: 10px; }
+  .top-links { gap: 11px; }
+  .top-links a { font-size: 10px; }
+  .top-actions .icon-button { width: 29px; height: 29px; }
+  .brand-inner { padding-left: 10px; padding-right: 10px; }
+  .brand-logo { width: 39px; height: 39px; }
+  .brand-name { font-size: 10.8px; letter-spacing: -.65px; }
+  .brand-tag { font-size: 6px; letter-spacing: 1.35px; }
+  .header-icon-btn, .menu-toggle { width: 31px; height: 31px; }
+  h1 { font-size: clamp(18px, 6.25vw, 23px); letter-spacing: -1.5px; }
+  .handwritten { max-width: 190px; font-size: 13.5px; }
+  .dotted-arrow-svg { width: 42px; flex-basis: 42px; }
+  .audio-button { width: 59px; height: 59px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admission-marquee span, .arrow-path, .arrow-head { animation: none !important; }
+}
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+.social-link.is-unconfigured { opacity: .9; }
