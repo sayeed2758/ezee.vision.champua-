@@ -28,10 +28,10 @@
             <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
             <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           </button>
-          <a class="icon-button social-link" id="whatsappTop" href="#contact" aria-label="WhatsApp" title="WhatsApp" hidden>
+          <a class="icon-button social-link whatsapp-social" id="whatsappTop" href="#contact" aria-label="WhatsApp support" title="WhatsApp support">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7a8.5 8.5 0 1 1 16.6-3.6Z"/><path d="M8.7 8.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.4-.8-3.8-2-1.2-1.1-2-2.4-2.3-3.4-.3-.9 0-1.7.4-2.3Z"/></svg>
           </a>
-          <a class="icon-button social-link" id="telegramTop" href="#contact" aria-label="Telegram" title="Telegram" hidden>
+          <a class="icon-button social-link telegram-social" id="telegramTop" href="#contact" aria-label="Telegram channel" title="Telegram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3.2 16c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.2 13.5l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20 3.1c.9-.3 1.7.2 1 1Z"/></svg>
           </a>
         </div>
@@ -48,7 +48,9 @@
           </span>
         </a>
         <div class="brand-actions">
-          <a class="header-cta" href="#resources"><span class="cta-arrow" aria-hidden="true">↗</span> Explore Resources</a>
+          <a class="header-icon-btn" href="#resources" aria-label="Explore study resources" title="Explore resources">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg>
+          </a>
           <button class="menu-toggle icon-button" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
@@ -67,18 +69,26 @@
     <section class="hero section-grid" aria-labelledby="heroTitle">
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> A learning initiative by Shahid Sir</div>
+          <a class="admission-ticker" id="admissionLink" href="#contact" aria-label="WhatsApp support for offline class admission, classes 5 to 12">
+            <span class="admission-topline"><i></i> OFFLINE CLASS ADMISSIONS</span>
+            <span class="admission-marquee"><span>Want Admission for Offline Classes 5th to 12th&nbsp; • &nbsp;Want Admission for Offline Classes 5th to 12th</span></span>
+            <span class="admission-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A learning initiative designed By Shahid Sir</div>
           <h1 id="heroTitle">EZEE VISION <span>CHAMPUA</span></h1>
 
           <div class="audio-intro-row">
             <p class="handwritten">Suno, EZEE VISION CHAMPUA kya hai?</p>
-            <span class="dotted-arrow" aria-hidden="true">⤷</span>
-            <button class="audio-button" id="introButton" type="button" aria-label="Play EZEE VISION CHAMPUA introduction" aria-pressed="false">
-              <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg>
-              <span class="audio-ripple"></span>
+            <svg class="dotted-arrow-svg" viewBox="0 0 112 54" role="img" aria-label="Animated arrow pointing to the audio button">
+              <path class="arrow-path" d="M4 12 C35 -2 68 2 90 31"/>
+              <path class="arrow-head" d="M78 28 L91 32 L88 18"/>
+            </svg>
+            <button class="audio-button" id="introButton" type="button" aria-label="Play EZEE VISION CHAMPUA introduction" aria-pressed="false" title="Listen to the introduction">
+              <svg class="speaker-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M3.5 10v8h5l6.5 5V5l-6.5 5h-5Z"/><path d="M18 10a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg>
+              <span class="audio-button-ring" aria-hidden="true"></span>
             </button>
           </div>
-          <p class="audio-status" id="audioStatus" role="status" aria-live="polite">Tap the speaker to hear our introduction.</p>
+          <p class="audio-status visually-hidden" id="audioStatus" role="status" aria-live="polite">Tap the speaker to hear our introduction.</p>
 
           <p class="hero-description">Clear learning resources. Chapter-wise important questions. Better exam preparation.</p>
           <div class="hero-buttons">
