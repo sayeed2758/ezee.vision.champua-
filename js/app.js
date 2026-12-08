@@ -38,59 +38,94 @@
     });
   });
 
-  // Social profile links are hidden until real URLs are added in js/config.js.
-  const setSocial = (id, url) => {
-    const element = byId(id);
-    if (!element || typeof url !== "string" || !/^https:\/\//i.test(url.trim())) return;
-    element.href = url.trim();
-    element.target = "_blank";
-    element.rel = "noopener noreferrer";
-    element.hidden = false;
-  };
-  setSocial("whatsappTop", config.socialLinks?.whatsapp);
-  setSocial("telegramTop", config.socialLinks?.telegram);
+  // Contact links stay visible to match the reference header. Real destinations
+  // activate as soon as the owner adds the WhatsApp number / Telegram URL.
+  const isSecureUrl = (value) => typeof value === "string" && /^https:\/\//i.test(value.trim());
+  const whatsappMessage = encodeURIComponent(config.admissionMessage || "Assalamu alaikum, I want to know about EZEE VISION CHAMPUA offline classes.");
+  const whatsappNumber = String(config.whatsappNumber || "").replace(/\D/g, "");
+  const whatsappUrl = isSecureUrl(config.socialLinks?.whatsapp)
+    ? config.socialLinks.whatsapp.trim()
+    : (whatsappNumber.length >= 10 ? `https://wa.me/${whatsappNumber}?text=${whatsappMessage}` : "");
+  const telegramUrl = isSecureUrl(config.socialLinks?.telegram) ? config.socialLinks.telegram.trim() : "";
 
-  // Introduction audio: uses the user's own recording at the configured file path.
+  const setSocial = (id, url, label) => {
+    const element = byId(id);
+    if (!element) return;
+    if (isSecureUrl(url)) {
+      element.href = url.trim();
+      element.target = "_blank";
+      element.rel = "noopener noreferrer";
+      element.classList.remove("is-unconfigured");
+      element.title = label;
+    } else {
+      element.href = "#contact";
+      element.classList.add("is-unconfigured");
+      element.title = `${label} — add its link in js/config.js`;
+    }
+  };
+  setSocial("whatsappTop", whatsappUrl, "WhatsApp support");
+  setSocial("telegramTop", telegramUrl, "Telegram channel");
+
+  const admissionLink = byId("admissionLink");
+  if (admissionLink) {
+    if (whatsappUrl) {
+      admissionLink.href = whatsappUrl;
+      admissionLink.target = "_blank";
+      admissionLink.rel = "noopener noreferrer";
+      admissionLink.classList.remove("is-awaiting-contact");
+    } else {
+      admissionLink.href = "#contact";
+      admissionLink.classList.add("is-awaiting-contact");
+      admissionLink.title = "WhatsApp admission support will open once the coaching contact number is added.";
+    }
+  }
+
+  // Recorded introduction playback. Place the real MP3 at the configured path.
   const introButton = byId("introButton");
   const audioStatus = byId("audioStatus");
   let introAudio = null;
-  let audioReady = false;
-  if (introButton) {
-    const audioPath = config.introAudio || "assets/audio/intro.mp3";
-    introAudio = new Audio(audioPath);
+  if (introButton && typeof Audio !== "undefined") {
+    introAudio = new Audio(config.introAudio || "assets/audio/intro.mp3");
     introAudio.preload = "none";
-    introAudio.addEventListener("canplay", () => { audioReady = true; });
+
+    const setAudioPlaying = (playing) => {
+      introButton.classList.toggle("is-playing", playing);
+      introButton.setAttribute("aria-pressed", String(playing));
+      introButton.setAttribute("aria-label", playing ? "Pause EZEE VISION CHAMPUA introduction" : "Play EZEE VISION CHAMPUA introduction");
+      introButton.title = playing ? "Pause introduction" : "Listen to the introduction";
+    };
+
+    introAudio.addEventListener("playing", () => {
+      setAudioPlaying(true);
+      if (audioStatus) audioStatus.textContent = "Playing the EZEE VISION CHAMPUA introduction.";
+    });
+    introAudio.addEventListener("pause", () => setAudioPlaying(false));
     introAudio.addEventListener("ended", () => {
-      introButton.classList.remove("is-playing");
-      introButton.setAttribute("aria-pressed", "false");
-      if (audioStatus) audioStatus.textContent = "Thanks for listening!";
+      setAudioPlaying(false);
+      if (audioStatus) audioStatus.textContent = "Thank you for listening.";
     });
     introAudio.addEventListener("error", () => {
-      introButton.classList.remove("is-playing");
-      introButton.setAttribute("aria-pressed", "false");
-      if (audioStatus) audioStatus.textContent = "Add your recording as assets/audio/intro.mp3 to activate this introduction.";
+      setAudioPlaying(false);
+      if (audioStatus) audioStatus.textContent = "The introduction recording will be available after intro.mp3 is added to assets/audio/.";
+      introButton.title = "Introduction recording not added yet";
     });
+
     introButton.addEventListener("click", async () => {
-      if (!introAudio) return;
       if (!introAudio.paused) {
         introAudio.pause();
-        introButton.classList.remove("is-playing");
-        introButton.setAttribute("aria-pressed", "false");
-        if (audioStatus) audioStatus.textContent = "Introduction paused.";
         return;
       }
       try {
-        if (!audioReady) introAudio.load();
         await introAudio.play();
-        introButton.classList.add("is-playing");
-        introButton.setAttribute("aria-pressed", "true");
-        if (audioStatus) audioStatus.textContent = "Playing the EZEE VISION CHAMPUA introduction…";
       } catch (error) {
-        introButton.classList.remove("is-playing");
-        introButton.setAttribute("aria-pressed", "false");
-        if (audioStatus) audioStatus.textContent = "Add your recording as assets/audio/intro.mp3 to activate this introduction.";
+        setAudioPlaying(false);
+        if (audioStatus) audioStatus.textContent = "Add the recorded intro at assets/audio/intro.mp3 to activate playback.";
+        introButton.title = "Add assets/audio/intro.mp3 to activate the introduction";
       }
     });
+  } else if (introButton) {
+    introButton.disabled = true;
+    introButton.title = "Audio playback is not supported in this browser";
   }
 
   // Resource library and filters
