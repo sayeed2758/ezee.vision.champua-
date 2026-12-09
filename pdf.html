@@ -32,33 +32,53 @@
       <div class="brand-actions"><a class="header-icon-btn" href="index.html#resources" aria-label="Explore resources" title="Explore resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></a><button class="menu-toggle icon-button" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
     </div><nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden><a href="index.html">Home</a><a href="index.html#about">About Us</a><a href="index.html#resources">Explore Resources</a><a href="index.html#contact">Contact Us</a></nav></div>
   </header>
-  <main class="portal-main section-grid" id="main">
-    <div class="portal-main-wrap">
-      <nav class="portal-breadcrumb" id="portalBreadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i>›</i><b>Library</b></nav>
-      <a class="portal-back-link" id="pdfBackToMaterials" href="index.html#resources"><span aria-hidden="true">←</span> Back to Materials</a>
-<section class="pdf-portal-heading">
-  <span class="portal-eyebrow" id="pdfPortalMeta">VISTAAR MIQ SERIES</span>
-  <h1 id="pdfPortalHeading">Study Material</h1>
-  <p id="pdfPortalDescription">Read this material inside the EZEE VISION CHAMPUA PDF portal.</p>
-</section>
-<div class="pdf-portal-toolbar">
-  <span class="pdf-portal-protection">✦ DUAL-WATERMARK STUDY READER</span>
-  <div class="pdf-portal-actions"><span class="pdf-portal-state" id="pdfUserState">Public reading · Guest access</span><button class="pdf-portal-login" id="pdfLoginButton" type="button">Sign in to download</button><button class="pdf-portal-download" id="pdfDownloadButton" type="button" hidden>↓ Download Watermarked PDF</button></div>
-</div>
-<div class="pdf-page-controls" id="pdfPageControls">
-  <button class="pdf-control-button" id="pdfPrevPage" type="button" disabled>← Prev</button>
-  <span class="pdf-page-indicator" id="pdfPageCount" hidden>Page <b id="pdfCurrentPage">1</b> of <b id="pdfTotalPages">1</b></span>
-  <button class="pdf-control-button" id="pdfNextPage" type="button" disabled>Next →</button>
-  <span class="pdf-page-indicator">Zoom</span><button class="pdf-control-button" id="pdfZoomOut" type="button">−</button><button class="pdf-control-button" id="pdfZoomIn" type="button">+</button>
-</div>
-<div class="pdf-canvas-stage" id="pdfCanvasStage" hidden>
-  <div class="pdf-page-shell" id="pdfPageShell"><canvas id="pdfPageCanvas" aria-label="Current PDF page"></canvas><div class="pdf-page-watermark" aria-hidden="true"><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><b>EZEE VISION CHAMPUA</b></div></div>
-</div>
-<p class="pdf-portal-notice" id="pdfPortalNotice" role="status" aria-live="polite">Preparing your study material…</p>
-<p class="pdf-portal-footnote">The reader overlays repeated diagonal and centre EZEE VISION CHAMPUA branding while you view each page. This on-screen watermark is not embedded permanently in the original PDF file. Secure, permanently watermarked student downloads will be enabled after Firebase sign-in and the stamped-download service are configured. Screen capture cannot be completely prevented by a browser.</p>
-<div class="signin-modal" id="signInModal" hidden role="dialog" aria-modal="true" aria-labelledby="signInTitle">
-  <div class="signin-backdrop" data-close-signin></div><div class="signin-dialog"><button class="signin-close" type="button" data-close-signin aria-label="Close sign in">×</button><span class="signin-mark">EV</span><span class="section-kicker">STUDENT DOWNLOAD ACCESS</span><h2 id="signInTitle">Sign in to download</h2><p class="signin-intro">Use your registered mobile number and password. Student downloads will activate after the institute completes Firebase sign-in and the secure stamped-download service setup. You can read available PDFs here meanwhile.</p><form id="studentSignInForm" class="student-signin-form"><label for="studentMobile">Mobile number</label><input id="studentMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number" maxlength="15" required><label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="submit" id="studentSignInSubmit">Sign in securely</button></form><p class="signin-status" id="signInStatus" role="status" aria-live="polite">Student downloads will be enabled after Firebase setup.</p><small class="signin-admin-note">Student accounts are created and managed by the institute.</small></div>
-</div>
+  <main class="portal-main section-grid pdf-portal-main" id="main">
+    <div class="portal-main-wrap pdf-reader-main-wrap">
+      <section class="pdf-reader-shell" aria-label="VISTAAR PDF reader">
+        <div class="pdf-reader-topbar">
+          <a class="pdf-reader-back" id="pdfBackToMaterials" href="index.html#resources" aria-label="Back to materials">← <span>Back</span></a>
+          <div class="pdf-reader-titlebox">
+            <span class="pdf-reader-meta" id="pdfPortalMeta">VISTAAR MIQ SERIES</span>
+            <h1 id="pdfPortalHeading">Study Material</h1>
+            <p id="pdfPortalDescription" hidden>Read this material inside the EZEE VISION CHAMPUA PDF portal.</p>
+          </div>
+          <div class="pdf-reader-mode-switch" role="group" aria-label="Reading mode">
+            <button class="pdf-mode-button is-active" id="pdfModeSlide" type="button" aria-pressed="true">Page Slide</button>
+            <button class="pdf-mode-button" id="pdfModeScroll" type="button" aria-pressed="false">Page Scroll</button>
+          </div>
+        </div>
+
+        <div class="pdf-reader-controlbar">
+          <div class="pdf-slide-controls" id="pdfSlideControls">
+            <button class="pdf-control-button" id="pdfPrevPage" type="button" disabled aria-label="Previous page">← Prev</button>
+            <button class="pdf-control-button" id="pdfNextPage" type="button" disabled aria-label="Next page">Next →</button>
+          </div>
+          <span class="pdf-page-indicator" id="pdfPageCount" hidden>Page <b id="pdfCurrentPage">1</b><i>/</i><b id="pdfTotalPages">1</b></span>
+          <div class="pdf-zoom-controls" aria-label="Zoom controls">
+            <span>Zoom</span><button class="pdf-control-button" id="pdfZoomOut" type="button" aria-label="Zoom out">−</button><button class="pdf-control-button" id="pdfZoomIn" type="button" aria-label="Zoom in">+</button>
+          </div>
+          <div class="pdf-reader-account-actions">
+            <span id="pdfUserState" class="pdf-user-state" aria-live="polite">Public reading</span>
+            <button class="pdf-portal-login" id="pdfLoginButton" type="button">Student Login</button>
+            <button class="pdf-portal-download" id="pdfDownloadButton" type="button" hidden>Download</button>
+          </div>
+        </div>
+
+        <div class="pdf-reader-viewport">
+          <div class="pdf-canvas-stage" id="pdfCanvasStage" hidden>
+            <div class="pdf-page-shell" id="pdfPageShell">
+              <canvas id="pdfPageCanvas" aria-label="Current PDF page"></canvas>
+              <div class="pdf-page-watermark" aria-hidden="true"><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><span>EZEE VISION CHAMPUA</span><b>EZEE VISION CHAMPUA</b></div>
+            </div>
+          </div>
+          <div class="pdf-scroll-stage" id="pdfScrollStage" hidden aria-label="Continuous PDF pages"></div>
+        </div>
+        <p class="pdf-portal-notice" id="pdfPortalNotice" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <div class="signin-modal" id="signInModal" hidden role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+        <div class="signin-backdrop" data-close-signin></div><div class="signin-dialog"><button class="signin-close" type="button" data-close-signin aria-label="Close sign in">×</button><span class="signin-mark">EV</span><span class="section-kicker">STUDENT DOWNLOAD ACCESS</span><h2 id="signInTitle">Sign in to download</h2><p class="signin-intro">Use your registered mobile number and password. Public in-site reading is available for students.</p><form id="studentSignInForm" class="student-signin-form"><label for="studentMobile">Mobile number</label><input id="studentMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number" maxlength="15" required><label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="submit" id="studentSignInSubmit">Sign in securely</button></form><p class="signin-status" id="signInStatus" role="status" aria-live="polite">Student downloads will be enabled after Firebase setup.</p><small class="signin-admin-note">Student accounts are created and managed by the institute.</small></div>
+      </div>
     </div>
   </main>
   <footer class="site-footer" id="contact">
