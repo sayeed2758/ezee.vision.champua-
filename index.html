@@ -8,9 +8,11 @@
   <title>EZEE VISION CHAMPUA | Learn • Prepare • Achieve</title>
   <link rel="icon" type="image/png" href="assets/ev-logo.png">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/teachers.css">
   <script src="js/config.js" defer></script>
   <script src="js/resources.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/teachers.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,6 +22,7 @@
       <div class="top-strip-inner">
         <nav class="top-links" aria-label="Main navigation">
           <a href="#top">Home</a>
+          <a href="#teachers">Our Teachers</a>
           <a href="#about">About Us</a>
           <a href="#contact">Contact Us</a>
         </nav>
@@ -58,6 +61,7 @@
       </div>
       <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
         <a href="#top">Home</a>
+        <a href="#teachers">Our Teachers</a>
         <a href="#about">About Us</a>
         <a href="#resources">Explore Resources</a>
         <a href="#contact">Contact Us</a>
@@ -95,6 +99,7 @@
           <div class="hero-buttons">
             <a class="button button-primary" href="#about"><span class="button-icon" aria-hidden="true">✦</span> Explore EZEE VISION CHAMPUA</a>
             <a class="button button-secondary" href="#resources"><span class="button-icon" aria-hidden="true">▤</span> Explore Resources <span aria-hidden="true">↗</span></a>
+            <a class="button button-teachers" href="#teachers"><span class="button-icon" aria-hidden="true">✦</span> Meet Our Teachers</a>
           </div>
           <div class="hero-motto" aria-label="Learn, prepare, achieve">
             <span>LEARN</span><i></i><span>PREPARE</span><i></i><span>ACHIEVE</span>
@@ -140,6 +145,66 @@
       </div>
     </section>
 
+
+    <section class="teachers-showcase-section" id="teachers" aria-labelledby="teachersTitle">
+      <div class="teachers-showcase-shell">
+        <div class="teachers-showcase-heading">
+          <span class="teachers-kicker"><i aria-hidden="true"></i> EZEE VISION CHAMPUA PRESENTS <i aria-hidden="true"></i></span>
+          <h2 id="teachersTitle">MEET OUR <span>TEACHERS</span></h2>
+          <p>The team behind your learning journey.</p>
+          <span class="teachers-heading-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="teachers-stage" id="teachersStage" aria-label="Our three teachers are introduced one by one">
+          <div class="teachers-stage-grid" aria-hidden="true"></div>
+          <div class="teachers-stage-orbit teachers-stage-orbit-one" aria-hidden="true"></div>
+          <div class="teachers-stage-orbit teachers-stage-orbit-two" aria-hidden="true"></div>
+          <div class="teachers-stage-floor" aria-hidden="true"></div>
+
+          <figure class="teacher-character teacher-character-sst">
+            <div class="teacher-character-glow" aria-hidden="true"></div>
+            <div class="teacher-portrait-wrap">
+              <img src="assets/teachers/teacher-sst.webp" alt="Illustrated portrait of the SST and English teacher" width="380" height="380" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="teacher-role-card teacher-role-sst">
+              <span class="teacher-role-icon" aria-hidden="true">▤</span>
+              <span><b>SST / ENGLISH</b><small>Teacher</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="teacher-character teacher-character-maths">
+            <div class="teacher-character-glow" aria-hidden="true"></div>
+            <div class="teacher-portrait-wrap">
+              <img src="assets/teachers/teacher-mathematics.webp" alt="Illustrated portrait of the Mathematics teacher" width="380" height="380" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="teacher-role-card teacher-role-maths">
+              <span class="teacher-role-icon" aria-hidden="true">⌗</span>
+              <span><b>MATHEMATICS</b><small>Teacher</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="teacher-character teacher-character-science">
+            <div class="teacher-character-glow" aria-hidden="true"></div>
+            <div class="teacher-portrait-wrap">
+              <img src="assets/teachers/teacher-science.webp" alt="Illustrated portrait of the Science teacher" width="380" height="380" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="teacher-role-card teacher-role-science">
+              <span class="teacher-role-icon" aria-hidden="true">⚗</span>
+              <span><b>SCIENCE</b><small>Teacher</small></span>
+            </figcaption>
+          </figure>
+
+          <div class="teachers-stage-caption" aria-live="polite" id="teachersStageCaption">Meet the teachers who guide your progress.</div>
+        </div>
+
+        <div class="teachers-showcase-footer">
+          <div class="teachers-showcase-motto"><span>✦</span> LEARN WITH CLARITY <i></i> PREPARE WITH CONFIDENCE</div>
+          <button class="teachers-replay-button" id="teachersReplayButton" type="button">
+            <span aria-hidden="true">↻</span> Replay Introduction
+          </button>
+        </div>
+      </div>
+    </section>
 
     <section class="class-hub-section section-grid" id="resources" aria-labelledby="classHubTitle">
       <div class="class-hub-wrap">
