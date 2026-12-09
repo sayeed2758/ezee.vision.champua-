@@ -1,255 +1,418 @@
 /* ==========================================================
-   EZEE VISION CHAMPUA — Meet Our Teachers showcase
-   Isolated styles: does not alter the class / PDF portal.
+   EZEE VISION CHAMPUA — Open-stage teacher introduction
+   Full-width stage only: no cards, profile boxes or panels.
    ========================================================== */
 
-.button-teachers {
-  border: 1px solid rgba(193, 146, 24, .4);
-  background: linear-gradient(135deg, #fff8df, #fff);
-  color: #785600;
-  box-shadow: 0 8px 22px rgba(163, 125, 20, .10);
-}
-.button-teachers:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(163, 125, 20, .17); }
-
-.teachers-showcase-section {
-  position: relative;
+.teachers-intro-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
   isolation: isolate;
-  padding: clamp(34px, 5vw, 76px) clamp(14px, 3vw, 38px);
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 12% 35%, rgba(232, 184, 74, .12), transparent 26%),
-    radial-gradient(circle at 88% 60%, rgba(35, 115, 185, .10), transparent 28%),
-    linear-gradient(180deg, rgba(250, 246, 234, .45), rgba(242, 235, 218, .65));
 }
 
-.teachers-showcase-shell {
+.teachers-open-stage {
+  --teacher-gap: clamp(92px, 25vw, 330px);
   position: relative;
-  width: min(100%, 1240px);
-  margin: 0 auto;
-  padding: clamp(24px, 4vw, 46px) clamp(14px, 3vw, 34px) 22px;
+  width: 100%;
+  min-height: 650px;
   overflow: hidden;
-  border: 1px solid rgba(222, 184, 88, .54);
-  border-radius: clamp(22px, 3vw, 34px);
-  background:
-    radial-gradient(ellipse at 50% 62%, rgba(19, 72, 124, .88), transparent 55%),
-    radial-gradient(circle at 50% 42%, rgba(234, 168, 55, .17), transparent 38%),
-    linear-gradient(145deg, #07172d 0%, #0b2342 46%, #07162d 100%);
-  box-shadow: 0 26px 68px rgba(28, 35, 48, .20), inset 0 1px 0 rgba(255,255,255,.15);
+  isolation: isolate;
   color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 76%, rgba(21, 92, 155, .42), transparent 47%),
+    radial-gradient(ellipse at 50% 31%, rgba(245, 180, 68, .16), transparent 38%),
+    linear-gradient(180deg, #06162c 0%, #092544 48%, #06162b 100%);
 }
 
-.teachers-showcase-shell::before,
-.teachers-showcase-shell::after {
+.teachers-open-stage::before {
   content: "";
   position: absolute;
-  pointer-events: none;
+  z-index: -1;
+  left: 50%;
+  top: 22%;
+  width: min(78vw, 980px);
+  aspect-ratio: 2.1 / 1;
+  transform: translateX(-50%);
+  border: 1px solid rgba(241, 187, 83, .42);
+  border-bottom-color: rgba(74, 176, 255, .38);
   border-radius: 50%;
-  filter: blur(1px);
-}
-.teachers-showcase-shell::before {
-  width: 70%; height: 55%; left: 15%; top: 22%;
-  border: 1px solid rgba(248, 190, 77, .18);
-  box-shadow: 0 0 45px rgba(249, 181, 60, .10), inset 0 0 40px rgba(79, 160, 236, .08);
-}
-.teachers-showcase-shell::after {
-  width: 12px; height: 12px; top: 28%; left: 12%;
-  background: #ffd56d; box-shadow: 0 0 18px 5px rgba(255, 190, 68, .45);
-  animation: teacher-spark-float 4s ease-in-out infinite;
-}
-
-.teachers-showcase-heading { position: relative; z-index: 2; text-align: center; margin-bottom: 10px; }
-.teachers-kicker {
-  display: inline-flex; align-items: center; justify-content: center; gap: 11px;
-  color: #f5cf76; font-size: clamp(.62rem, 1.3vw, .78rem); font-weight: 800;
-  letter-spacing: .22em; text-transform: uppercase;
-}
-.teachers-kicker i { display: block; width: clamp(20px, 4vw, 52px); height: 1px; background: linear-gradient(90deg, transparent, #e8bd61); }
-.teachers-kicker i:last-child { transform: rotate(180deg); }
-.teachers-showcase-heading h2 {
-  margin: 12px 0 5px; color: #fff; font-size: clamp(1.65rem, 4vw, 3.15rem);
-  line-height: 1.05; letter-spacing: -.045em; font-weight: 950; text-wrap: balance;
-  text-shadow: 0 4px 22px rgba(0,0,0,.26);
-}
-.teachers-showcase-heading h2 span {
-  color: #ffcf58;
-  background: linear-gradient(180deg, #fff0b0 0%, #ffcf57 42%, #e49a18 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.teachers-showcase-heading p { margin: 0; color: rgba(239, 244, 251, .76); font-size: clamp(.88rem, 1.5vw, 1.05rem); }
-.teachers-heading-rule { display: block; width: min(180px, 30vw); height: 2px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, #eab84f, transparent); }
-
-.teachers-stage {
-  position: relative; z-index: 1;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end;
-  gap: clamp(7px, 2vw, 28px);
-  width: min(100%, 1050px); min-height: clamp(315px, 36vw, 430px);
-  margin: 10px auto 0; padding: 26px clamp(3px, 2vw, 22px) 32px;
-  perspective: 1000px;
-}
-.teachers-stage-grid {
-  position: absolute; inset: 8% 0 0; opacity: .18; pointer-events: none;
-  background-image: linear-gradient(rgba(165,197,227,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(165,197,227,.16) 1px, transparent 1px);
-  background-size: 38px 38px;
-  mask-image: linear-gradient(transparent, #000 28%, #000 80%, transparent);
-}
-.teachers-stage-orbit {
-  position: absolute; z-index: -1; left: 50%; top: 15%; transform: translateX(-50%);
-  width: min(74%, 760px); aspect-ratio: 2.2 / 1; border: 1px solid rgba(255, 203, 91, .38);
-  border-bottom-color: rgba(55, 160, 248, .4); border-radius: 50%;
-  box-shadow: 0 0 30px rgba(243, 177, 61, .12), inset 0 0 26px rgba(53, 147, 220, .08);
+  box-shadow: 0 0 30px rgba(235, 168, 61, .12), inset 0 0 38px rgba(45, 148, 231, .08);
   pointer-events: none;
 }
-.teachers-stage-orbit-two { top: 23%; width: min(62%, 640px); border-color: rgba(85, 175, 255, .21); transform: translateX(-50%) rotate(-7deg); }
-.teachers-stage-floor {
-  position: absolute; z-index: -1; bottom: 82px; left: 8%; right: 8%; height: 32px;
-  border-radius: 50%; border-top: 2px solid rgba(255, 202, 83, .9);
-  background: radial-gradient(ellipse, rgba(49, 139, 219, .24), transparent 68%);
-  box-shadow: 0 -7px 24px rgba(243, 174, 54, .18);
+
+.teachers-open-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .24;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 13% 30%, rgba(255, 201, 82, .85) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 24%, rgba(105, 189, 255, .85) 0 2px, transparent 3px),
+    radial-gradient(circle at 23% 67%, rgba(255, 220, 143, .8) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 79% 58%, rgba(102, 180, 255, .8) 0 1.5px, transparent 3px);
+  background-size: 100% 100%;
 }
 
-.teacher-character {
-  --teacher-accent: #f4bd4e;
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  min-width: 0; margin: 0; opacity: 1; transform: translate3d(0,0,0); transform-origin: 50% 75%;
-  filter: drop-shadow(0 14px 14px rgba(0,0,0,.24));
+.teachers-stage-lights {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
-.teacher-character-sst { --teacher-accent: #60c7ff; }
-.teacher-character-maths { --teacher-accent: #f4bf52; }
-.teacher-character-science { --teacher-accent: #ba9aff; }
-.teacher-character-glow {
-  position: absolute; z-index: -1; left: 12%; right: 12%; bottom: 58px; height: 48%;
-  border-radius: 50%; background: var(--teacher-accent); opacity: .12; filter: blur(36px);
+.teachers-stage-lights::before,
+.teachers-stage-lights::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  width: 27%;
+  height: 78%;
+  opacity: .25;
+  filter: blur(24px);
+  background: linear-gradient(180deg, rgba(255, 216, 132, .42), transparent 75%);
+  transform: rotate(20deg);
+}
+.teachers-stage-lights::before { left: 4%; }
+.teachers-stage-lights::after { right: 4%; transform: rotate(-20deg); }
+
+.teachers-stage-floor {
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  right: 7%;
+  bottom: 43px;
+  height: 54px;
+  border-top: 2px solid rgba(255, 202, 93, .85);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(64, 155, 235, .28), transparent 68%);
+  box-shadow: 0 -8px 26px rgba(243, 178, 62, .22);
+  pointer-events: none;
+}
+
+.teachers-open-heading {
+  position: relative;
+  z-index: 5;
+  padding: 43px 18px 0;
+  text-align: center;
+  pointer-events: none;
+}
+.teachers-open-heading > span {
+  color: #f5ce76;
+  font-size: clamp(.62rem, 1.2vw, .8rem);
+  font-weight: 850;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.teachers-open-heading h2 {
+  margin: 12px 0 0;
+  color: #f8fbff;
+  font-size: clamp(1.8rem, 4.8vw, 3.65rem);
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: -.045em;
+  text-shadow: 0 5px 22px rgba(0,0,0,.32);
+}
+.teachers-open-heading h2 strong {
+  color: #f7c64f;
+  font-weight: 950;
+  text-shadow: 0 0 20px rgba(242, 183, 60, .22);
+}
+
+.teachers-actors {
+  position: absolute;
+  z-index: 2;
+  inset: 124px 0 50px;
+  perspective: 1100px;
+  pointer-events: none;
+}
+.teacher-character {
+  --group-transform: translate3d(-50%, 0, 0);
+  --focus-transform: translate3d(-50%, -2%, 0) scale(1.34);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: clamp(165px, 28vw, 340px);
+  height: 100%;
+  margin: 0;
+  opacity: 1;
+  transform: var(--group-transform);
+  transform-origin: 50% 88%;
+  filter: drop-shadow(0 18px 18px rgba(0,0,0,.28));
+  transition:
+    transform 1.05s cubic-bezier(.18,.75,.22,1),
+    opacity .85s ease,
+    filter .85s ease;
+  will-change: transform, opacity;
+}
+.teacher-character img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: saturate(1.05) contrast(1.03);
+  transform-origin: 50% 90%;
+}
+.teacher-character-sst {
+  --group-transform: translate3d(calc(-50% - var(--teacher-gap)), 0, 0) scale(.95);
+  --focus-transform: translate3d(-50%, -2%, 0) scale(1.34);
+  z-index: 3;
+}
+.teacher-character-maths {
+  --group-transform: translate3d(-50%, 0, 0) scale(.99);
+  --focus-transform: translate3d(-50%, -2%, 0) scale(1.36);
+  z-index: 4;
+}
+.teacher-character-science {
+  --group-transform: translate3d(calc(-50% + var(--teacher-gap)), 0, 0) scale(.95);
+  --focus-transform: translate3d(-50%, -2%, 0) scale(1.34);
+  z-index: 3;
+}
+
+/* Characters begin completely outside the visible stage. */
+.teachers-open-stage[data-phase="start"] .teacher-character-sst {
+  opacity: 0;
+  transform: translate3d(-150vw, 24px, 0) scale(.65);
+}
+.teachers-open-stage[data-phase="start"] .teacher-character-maths {
+  opacity: 0;
+  transform: translate3d(-50%, 130vh, 0) scale(.65);
+}
+.teachers-open-stage[data-phase="start"] .teacher-character-science {
+  opacity: 0;
+  transform: translate3d(150vw, 24px, 0) scale(.65);
+}
+
+/* Walk-in phase: smooth slide + small step/bounce motion. */
+.teachers-open-stage[data-phase="walking"] .teacher-character {
+  opacity: 1;
+}
+.teachers-open-stage[data-phase="walking"] .teacher-character-sst,
+.teachers-open-stage[data-phase="walking"] .teacher-character-maths,
+.teachers-open-stage[data-phase="walking"] .teacher-character-science {
+  transform: var(--group-transform);
+}
+.teachers-open-stage[data-phase="walking"] .teacher-character img {
+  animation: teacher-walk-bob .34s ease-in-out 0s 7;
+}
+@keyframes teacher-walk-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-5px) rotate(-.8deg); }
+  50% { transform: translateY(1px) rotate(.5deg); }
+  75% { transform: translateY(-4px) rotate(-.45deg); }
+}
+
+/* Group pose. */
+.teachers-open-stage[data-phase="group"] .teacher-character {
+  opacity: 1;
+  filter: drop-shadow(0 18px 18px rgba(0,0,0,.28));
+}
+.teachers-open-stage[data-phase="group"] .teacher-character-sst,
+.teachers-open-stage[data-phase="group"] .teacher-character-maths,
+.teachers-open-stage[data-phase="group"] .teacher-character-science {
+  transform: var(--group-transform);
+}
+
+/* Individual teacher spotlights. The other two remain visible but softly dimmed. */
+.teachers-open-stage[data-phase^="focus-"] .teacher-character {
+  opacity: .22;
+  filter: blur(1.5px) saturate(.7) drop-shadow(0 12px 12px rgba(0,0,0,.18));
+}
+.teachers-open-stage[data-phase="focus-sst"] .teacher-character-sst,
+.teachers-open-stage[data-phase="focus-maths"] .teacher-character-maths,
+.teachers-open-stage[data-phase="focus-science"] .teacher-character-science {
+  z-index: 12;
+  opacity: 1;
+  filter: drop-shadow(0 22px 30px rgba(0,0,0,.38));
+  transform: var(--focus-transform);
+}
+.teachers-open-stage[data-phase="focus-sst"] .teacher-character-sst img,
+.teachers-open-stage[data-phase="focus-maths"] .teacher-character-maths img,
+.teachers-open-stage[data-phase="focus-science"] .teacher-character-science img {
+  filter: saturate(1.1) contrast(1.04);
+}
+
+.teachers-focus-text {
+  position: absolute;
+  z-index: 16;
+  left: 15px;
+  right: 15px;
+  bottom: 67px;
+  display: grid;
+  gap: 5px;
+  min-height: 54px;
+  align-content: center;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 3px 14px rgba(0,0,0,.65);
+}
+.teachers-focus-role {
+  display: block;
+  color: #ffd36c;
+  font-size: clamp(.95rem, 2.3vw, 1.45rem);
+  font-weight: 950;
+  letter-spacing: .11em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
   transition: opacity .35s ease, transform .35s ease;
 }
-.teacher-portrait-wrap {
-  position: relative; display: flex; align-items: flex-end; justify-content: center;
-  width: 100%; height: clamp(205px, 25vw, 302px); overflow: hidden;
-  border-radius: 48% 48% 12px 12px / 42% 42% 12px 12px;
-  background: radial-gradient(ellipse at 50% 35%, rgba(105, 164, 215, .20), rgba(8, 24, 47, .08) 62%, transparent 76%);
-  -webkit-mask-image: linear-gradient(#000 0%, #000 88%, transparent 100%); mask-image: linear-gradient(#000 0%, #000 88%, transparent 100%);
+.teachers-focus-caption {
+  display: block;
+  color: rgba(242,247,255,.82);
+  font-size: clamp(.72rem, 1.15vw, .92rem);
+  letter-spacing: .035em;
+  opacity: 0;
+  transition: opacity .35s ease;
 }
-.teacher-portrait-wrap::after {
-  content: ""; position: absolute; inset: auto 6% 3px; height: 2px; border-radius: 50%;
-  background: var(--teacher-accent); box-shadow: 0 0 16px 4px var(--teacher-accent); opacity: .65;
+.teachers-open-stage[data-phase^="focus-"] .teachers-focus-role,
+.teachers-open-stage[data-phase="final"] .teachers-focus-role,
+.teachers-open-stage[data-phase="done"] .teachers-focus-role {
+  opacity: 1;
+  transform: translateY(0);
 }
-.teacher-portrait-wrap img {
-  display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
-  user-select: none; -webkit-user-drag: none; filter: saturate(1.04) contrast(1.02);
+.teachers-open-stage[data-phase^="focus-"] .teachers-focus-caption,
+.teachers-open-stage[data-phase="final"] .teachers-focus-caption,
+.teachers-open-stage[data-phase="done"] .teachers-focus-caption {
+  opacity: .86;
 }
-.teacher-role-card {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: min(100%, 290px); min-height: 62px; margin-top: -2px; padding: 9px 12px;
-  border: 1px solid color-mix(in srgb, var(--teacher-accent) 78%, white 22%);
-  border-radius: 15px; background: linear-gradient(135deg, rgba(5,18,37,.98), rgba(11,37,67,.96));
-  box-shadow: 0 8px 22px rgba(0,0,0,.22), 0 0 16px color-mix(in srgb, var(--teacher-accent) 30%, transparent);
-  color: #fff; text-align: left; transition: box-shadow .35s ease, transform .35s ease, background .35s ease;
-}
-.teacher-role-icon { flex: 0 0 34px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--teacher-accent); background: color-mix(in srgb, var(--teacher-accent) 14%, transparent); font-size: 1.35rem; font-weight: 900; }
-.teacher-role-card b { display: block; color: #fff0c5; font-size: clamp(.64rem, 1.1vw, .82rem); line-height: 1.2; letter-spacing: .06em; }
-.teacher-role-card small { display: block; margin-top: 3px; color: rgba(235,243,251,.68); font-size: .76rem; }
-.teacher-character.is-highlighted .teacher-character-glow { opacity: .38; transform: scale(1.12); }
-.teacher-character.is-highlighted .teacher-role-card { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.28), 0 0 28px color-mix(in srgb, var(--teacher-accent) 58%, transparent); background: linear-gradient(135deg, rgba(10,31,57,.99), rgba(19,54,88,.98)); }
 
-.teachers-stage-caption { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; color: rgba(241, 222, 177, .76); font-size: .76rem; letter-spacing: .13em; text-transform: uppercase; pointer-events: none; }
-.teachers-showcase-footer { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 35px; padding-top: 17px; border-top: 1px solid rgba(224,188,104,.18); }
-.teachers-showcase-motto { color: rgba(243, 225, 183, .72); font-size: .67rem; letter-spacing: .14em; font-weight: 800; }
-.teachers-showcase-motto span { color: #ffd36b; margin-right: 6px; }
-.teachers-showcase-motto i { display: inline-block; width: 4px; height: 4px; margin: 0 9px 2px; border-radius: 50%; background: #eab94e; }
 .teachers-replay-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 16px;
-  border: 1px solid rgba(246,197,91,.65); border-radius: 999px; background: rgba(255, 207, 94, .10);
-  color: #ffdc8b; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer;
+  position: absolute;
+  z-index: 20;
+  right: clamp(14px, 4vw, 52px);
+  bottom: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 8px 15px;
+  border: 1px solid rgba(246, 201, 103, .72);
+  border-radius: 999px;
+  background: rgba(4, 20, 41, .45);
+  color: #ffda88;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(246, 188, 78, .10);
   transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.teachers-replay-button:hover { background: rgba(255, 207, 94, .19); transform: translateY(-2px); box-shadow: 0 5px 20px rgba(255,196,73,.14); }
-.teachers-replay-button:focus-visible { outline: 3px solid #fff0b4; outline-offset: 3px; }
-.teachers-replay-button span { font-size: 1.1rem; }
+.teachers-replay-button:hover {
+  background: rgba(247, 193, 79, .15);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(246, 188, 78, .20);
+}
+.teachers-replay-button:focus-visible {
+  outline: 3px solid #fff0b4;
+  outline-offset: 3px;
+}
+.teachers-replay-button span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
 
-/* Walk-in + one-by-one spotlight timeline. It runs only when the section enters view. */
-.teachers-showcase-shell.is-playing .teacher-character-sst { animation: teacher-walk-sst 8.2s cubic-bezier(.2,.78,.2,1) both; }
-.teachers-showcase-shell.is-playing .teacher-character-maths { animation: teacher-walk-maths 8.2s cubic-bezier(.2,.78,.2,1) both; }
-.teachers-showcase-shell.is-playing .teacher-character-science { animation: teacher-walk-science 8.2s cubic-bezier(.2,.78,.2,1) both; }
-.teachers-showcase-shell.is-playing .teacher-character-sst .teacher-role-card { animation: teacher-card-focus 8.2s ease both; }
-.teachers-showcase-shell.is-playing .teacher-character-maths .teacher-role-card { animation: teacher-card-focus 8.2s ease both; }
-.teachers-showcase-shell.is-playing .teacher-character-science .teacher-role-card { animation: teacher-card-focus 8.2s ease both; }
-
-@keyframes teacher-walk-sst {
-  0% { opacity: 0; transform: translate3d(-115vw, 30px, 0) scale(.62); }
-  7% { opacity: 1; transform: translate3d(-72vw, 20px, 0) scale(.72) rotate(-3deg); }
-  12% { transform: translate3d(-28vw, -4px, 0) scale(.88) rotate(2deg); }
-  18% { transform: translate3d(0, 0, 0) scale(1) rotate(0); }
-  40% { transform: translate3d(0, 0, 0) scale(1); }
-  51% { transform: translate3d(0, -10px, 0) scale(1.12); filter: drop-shadow(0 14px 24px rgba(90,199,255,.34)); }
-  62% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
-}
-@keyframes teacher-walk-maths {
-  0% { opacity: 0; transform: translate3d(0, 110px, 0) scale(.62); }
-  7% { opacity: 1; transform: translate3d(0, 70px, 0) scale(.74); }
-  12% { transform: translate3d(0, 22px, 0) scale(.88); }
-  18% { transform: translate3d(0, 0, 0) scale(1); }
-  63% { transform: translate3d(0, 0, 0) scale(1); }
-  75% { transform: translate3d(0, -12px, 0) scale(1.13); filter: drop-shadow(0 14px 24px rgba(244,191,82,.35)); }
-  86% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
-}
-@keyframes teacher-walk-science {
-  0% { opacity: 0; transform: translate3d(115vw, 30px, 0) scale(.62); }
-  7% { opacity: 1; transform: translate3d(72vw, 20px, 0) scale(.72) rotate(3deg); }
-  12% { transform: translate3d(28vw, -4px, 0) scale(.88) rotate(-2deg); }
-  18% { transform: translate3d(0, 0, 0) scale(1) rotate(0); }
-  82% { transform: translate3d(0, 0, 0) scale(1); }
-  91% { transform: translate3d(0, -11px, 0) scale(1.13); filter: drop-shadow(0 14px 24px rgba(186,154,255,.35)); }
-  98% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
-}
-@keyframes teacher-card-focus {
-  0%, 43%, 65%, 82%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.22), 0 0 16px color-mix(in srgb, var(--teacher-accent) 30%, transparent); }
-  52%, 59% { box-shadow: 0 10px 30px rgba(0,0,0,.28), 0 0 30px color-mix(in srgb, var(--teacher-accent) 70%, transparent); }
-}
-@keyframes teacher-spark-float { 0%,100% { transform: translateY(0) scale(.8); opacity: .65; } 50% { transform: translateY(-14px) scale(1.1); opacity: 1; } }
-
+/* The replay control is intentionally simple; the animation itself is the feature. */
 @media (max-width: 760px) {
-  .teachers-showcase-section { padding: 28px 10px; }
-  .teachers-showcase-shell { padding: 24px 11px 16px; border-radius: 22px; }
-  .teachers-stage { min-height: 270px; gap: 5px; padding: 22px 0 28px; }
-  .teacher-portrait-wrap { height: clamp(145px, 35vw, 225px); border-radius: 46% 46% 8px 8px / 36% 36% 8px 8px; }
-  .teacher-role-card { min-height: 51px; padding: 7px 5px; border-radius: 10px; gap: 4px; text-align: center; }
-  .teacher-role-icon { display: none; }
-  .teacher-role-card b { font-size: clamp(.48rem, 1.9vw, .67rem); letter-spacing: .025em; }
-  .teacher-role-card small { font-size: .64rem; }
-  .teacher-character-glow { bottom: 50px; filter: blur(22px); }
-  .teachers-stage-floor { bottom: 76px; left: 4%; right: 4%; }
-  .teachers-stage-caption { bottom: 0; font-size: .55rem; letter-spacing: .07em; }
-  .teachers-showcase-footer { margin-top: 26px; }
-  .teachers-showcase-motto { max-width: 54%; font-size: .54rem; line-height: 1.7; letter-spacing: .08em; }
-  .teachers-showcase-motto i { margin-inline: 4px; }
-  .teachers-replay-button { min-height: 38px; padding: 8px 11px; font-size: .68rem; white-space: nowrap; }
-}
-
-@media (max-width: 420px) {
-  .teachers-showcase-heading h2 { font-size: clamp(1.55rem, 7.2vw, 2rem); }
-  .teachers-kicker { letter-spacing: .13em; gap: 7px; font-size: .57rem; }
-  .teachers-stage { min-height: 252px; }
-  .teacher-portrait-wrap { height: 142px; }
-  .teacher-role-card { min-height: 48px; }
-  .teacher-role-card b { font-size: .48rem; }
-  .teacher-role-card small { font-size: .58rem; }
-  .teachers-stage-floor { bottom: 68px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .teachers-showcase-shell::after { animation: none; }
-  .teachers-showcase-shell.is-playing .teacher-character-sst,
-  .teachers-showcase-shell.is-playing .teacher-character-maths,
-  .teachers-showcase-shell.is-playing .teacher-character-science,
-  .teachers-showcase-shell.is-playing .teacher-role-card { animation: none !important; }
-  .teacher-character { opacity: 1; transform: none; }
-}
-
-/* Keep the characters hidden until the first walk-in begins; reduced-motion users see the full static lineup. */
-@media (prefers-reduced-motion: no-preference) {
-  .teachers-showcase-shell:not(.is-playing):not(.is-finished) .teacher-character {
-    opacity: 0; transform: translate3d(0, 28px, 0) scale(.88);
+  .teachers-open-stage {
+    --teacher-gap: clamp(88px, 24vw, 150px);
+    min-height: 560px;
   }
+  .teachers-open-heading {
+    padding-top: 34px;
+  }
+  .teachers-open-heading > span {
+    font-size: .58rem;
+    letter-spacing: .16em;
+  }
+  .teachers-open-heading h2 {
+    margin-top: 11px;
+    font-size: clamp(1.75rem, 7.2vw, 2.55rem);
+  }
+  .teachers-actors {
+    inset: 130px 0 47px;
+  }
+  .teacher-character {
+    width: clamp(145px, 40vw, 230px);
+  }
+  .teacher-character-sst,
+  .teacher-character-science {
+    transform: var(--group-transform);
+  }
+  .teachers-open-stage[data-phase="focus-sst"] .teacher-character-sst,
+  .teachers-open-stage[data-phase="focus-maths"] .teacher-character-maths,
+  .teachers-open-stage[data-phase="focus-science"] .teacher-character-science {
+    transform: translate3d(-50%, -2%, 0) scale(1.22);
+  }
+  .teachers-open-stage::before {
+    top: 25%;
+    width: 105vw;
+  }
+  .teachers-stage-floor {
+    left: 3%;
+    right: 3%;
+    bottom: 31px;
+    height: 38px;
+  }
+  .teachers-focus-text {
+    left: 8px;
+    right: 8px;
+    bottom: 55px;
+    min-height: 46px;
+    gap: 4px;
+  }
+  .teachers-focus-role {
+    font-size: .94rem;
+    letter-spacing: .07em;
+  }
+  .teachers-focus-caption {
+    font-size: .67rem;
+  }
+  .teachers-replay-button {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 8px;
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: .68rem;
+  }
+  .teachers-replay-button:hover { transform: translateX(50%) translateY(-1px); }
+}
+
+@media (max-width: 390px) {
+  .teachers-open-stage {
+    --teacher-gap: 91px;
+    min-height: 520px;
+  }
+  .teachers-actors { inset: 122px 0 42px; }
+  .teacher-character { width: 150px; }
+  .teachers-focus-text { bottom: 50px; }
+  .teachers-replay-button { bottom: 7px; }
+}
+
+/* Accessible fallback: keep a still group pose and do not animate. */
+@media (prefers-reduced-motion: reduce) {
+  .teacher-character,
+  .teachers-open-stage[data-phase="start"] .teacher-character {
+    opacity: 1 !important;
+    transform: var(--group-transform) !important;
+    transition: none !important;
+    filter: none !important;
+  }
+  .teacher-character img { animation: none !important; }
+  .teachers-open-stage::before,
+  .teachers-stage-lights::before,
+  .teachers-stage-lights::after { animation: none !important; }
 }
