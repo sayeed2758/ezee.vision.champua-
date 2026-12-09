@@ -27,6 +27,10 @@ window.EV_CONFIG = {
     loginDomain: "students.ezeevision.local",
     countryCode: "91"
   },
-  // Deploy backend/cloudflare-worker, then paste its Worker URL here. Example: https://ev-pdf.your-subdomain.workers.dev
-  pdfBackendUrl: ""
+  // Live Cloudflare Worker that lists private Drive folders and streams PDFs.
+  pdfBackendUrl: "https://ezee-vision-api.ezeevisionchampua.workers.dev",
+  // Google Drive main folder containing Class 6, Class 7, Class 8, Class 9 and Class 10.
+  driveRootFolderId: "12HxVCpz_RbyTra7SkGvvJKvMQR_2886L",
+  // Keep blank until a Firebase-authenticated, permanently watermarked download route is deployed.
+  pdfDownloadEndpoint: ""
 };

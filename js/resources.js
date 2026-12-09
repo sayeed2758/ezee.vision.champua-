@@ -1,35 +1,11 @@
 /*
-  CLASS-WISE VISTAAR MIQ MATERIAL CATALOGUE
-  Add one item per chapter/resource. Keep PDFs in the institute's private Google Drive folder.
-  The Cloudflare Worker reads files using its service account and stamps every page.
+  OPTIONAL LEGACY / MANUAL RESOURCE OVERRIDES
 
-  AVAILABLE MATERIAL EXAMPLE:
-  {
-    id: "class-8-sst-chapter-1",
-    className: "Class 8",
-    subject: "SST", // accepted: SST, Social Science, Science, Mathematics
-    series: "VISTAAR MIQ Series",
-    chapter: "Chapter 1 — chapter title",
-    title: "Most Important Questions",
-    fileId: "GOOGLE_DRIVE_FILE_ID",
-    status: "available",
-    description: "Chapter-wise VISTAAR MIQ study material."
-  }
+  The live Class > Subject > VISTAAR MIQ Materials pages now fetch PDFs automatically
+  from the private Google Drive folders configured in js/config.js through the Cloudflare
+  Worker /api/list endpoint. New Drive PDFs do NOT need entries here.
 
-  COMING SOON EXAMPLE:
-  {
-    id: "class-8-sst-chapter-2",
-    className: "Class 8",
-    subject: "SST",
-    series: "VISTAAR MIQ Series",
-    chapter: "Chapter 2 — chapter title",
-    title: "Most Important Questions",
-    status: "coming-soon"
-  }
-
-  IMPORTANT:
-  - Use fileId, not a public Google Drive URL.
-  - Share your private Drive folder with the Worker service-account email as Viewer.
-  - Do not enable "Anyone with the link" when using the secure Worker.
+  Keep this array empty for the automatic Google Drive library. Existing legacy entries
+  are still accepted by the PDF reader when linked with pdf.html?id=... .
 */
 window.EV_RESOURCES = [];
