@@ -318,7 +318,8 @@
     };
 
     document.title = `${materialTitle} | EZEE VISION CHAMPUA`;
-    $("portalBreadcrumb").innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${encodeURIComponent(classNumber)}">Class ${escapeHTML(classNumber)}</a><i>›</i><a href="subject.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">${actualSubject.name}</a><i>›</i><a href="materials.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">VISTAAR MIQ</a><i>›</i><b>PDF Reader</b>`;
+    const breadcrumb = $("portalBreadcrumb");
+    if (breadcrumb) breadcrumb.innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${encodeURIComponent(classNumber)}">Class ${escapeHTML(classNumber)}</a><i>›</i><a href="subject.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">${actualSubject.name}</a><i>›</i><a href="materials.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">VISTAAR MIQ</a><i>›</i><b>PDF Reader</b>`;
     $("pdfPortalMeta").textContent = `CLASS ${classNumber} · ${actualSubject.name.toUpperCase()} · VISTAAR MIQ SERIES`;
     const backToMaterials = $("pdfBackToMaterials");
     if (backToMaterials) backToMaterials.href = `materials.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}`;
