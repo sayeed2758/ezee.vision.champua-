@@ -146,63 +146,35 @@
     </section>
 
 
-    <section class="teachers-showcase-section" id="teachers" aria-labelledby="teachersTitle">
-      <div class="teachers-showcase-shell">
-        <div class="teachers-showcase-heading">
-          <span class="teachers-kicker"><i aria-hidden="true"></i> EZEE VISION CHAMPUA PRESENTS <i aria-hidden="true"></i></span>
-          <h2 id="teachersTitle">MEET OUR <span>TEACHERS</span></h2>
-          <p>The team behind your learning journey.</p>
-          <span class="teachers-heading-rule" aria-hidden="true"></span>
+    <section class="teachers-intro-section" id="teachers" aria-labelledby="teachersTitle">
+      <div class="teachers-open-stage" id="teachersStage" data-phase="start">
+        <div class="teachers-stage-lights" aria-hidden="true"></div>
+        <div class="teachers-stage-floor" aria-hidden="true"></div>
+        <div class="teachers-open-heading">
+          <span>EZEE VISION CHAMPUA PRESENTS</span>
+          <h2 id="teachersTitle">MEET OUR <strong>TEACHERS</strong></h2>
         </div>
 
-        <div class="teachers-stage" id="teachersStage" aria-label="Our three teachers are introduced one by one">
-          <div class="teachers-stage-grid" aria-hidden="true"></div>
-          <div class="teachers-stage-orbit teachers-stage-orbit-one" aria-hidden="true"></div>
-          <div class="teachers-stage-orbit teachers-stage-orbit-two" aria-hidden="true"></div>
-          <div class="teachers-stage-floor" aria-hidden="true"></div>
-
+        <div class="teachers-actors" aria-label="Our teachers walk onto the stage and are introduced one by one">
           <figure class="teacher-character teacher-character-sst">
-            <div class="teacher-character-glow" aria-hidden="true"></div>
-            <div class="teacher-portrait-wrap">
-              <img src="assets/teachers/teacher-sst.webp" alt="Illustrated portrait of the SST and English teacher" width="380" height="380" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="teacher-role-card teacher-role-sst">
-              <span class="teacher-role-icon" aria-hidden="true">▤</span>
-              <span><b>SST / ENGLISH</b><small>Teacher</small></span>
-            </figcaption>
+            <img src="assets/teachers/teacher-sst.webp" alt="" width="544" height="1536" decoding="async" fetchpriority="high" draggable="false">
           </figure>
-
           <figure class="teacher-character teacher-character-maths">
-            <div class="teacher-character-glow" aria-hidden="true"></div>
-            <div class="teacher-portrait-wrap">
-              <img src="assets/teachers/teacher-mathematics.webp" alt="Illustrated portrait of the Mathematics teacher" width="380" height="380" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="teacher-role-card teacher-role-maths">
-              <span class="teacher-role-icon" aria-hidden="true">⌗</span>
-              <span><b>MATHEMATICS</b><small>Teacher</small></span>
-            </figcaption>
+            <img src="assets/teachers/teacher-mathematics.webp" alt="" width="475" height="1536" decoding="async" fetchpriority="high" draggable="false">
           </figure>
-
           <figure class="teacher-character teacher-character-science">
-            <div class="teacher-character-glow" aria-hidden="true"></div>
-            <div class="teacher-portrait-wrap">
-              <img src="assets/teachers/teacher-science.webp" alt="Illustrated portrait of the Science teacher" width="380" height="380" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="teacher-role-card teacher-role-science">
-              <span class="teacher-role-icon" aria-hidden="true">⚗</span>
-              <span><b>SCIENCE</b><small>Teacher</small></span>
-            </figcaption>
+            <img src="assets/teachers/teacher-science.webp" alt="" width="420" height="976" decoding="async" fetchpriority="high" draggable="false">
           </figure>
-
-          <div class="teachers-stage-caption" aria-live="polite" id="teachersStageCaption">Meet the teachers who guide your progress.</div>
         </div>
 
-        <div class="teachers-showcase-footer">
-          <div class="teachers-showcase-motto"><span>✦</span> LEARN WITH CLARITY <i></i> PREPARE WITH CONFIDENCE</div>
-          <button class="teachers-replay-button" id="teachersReplayButton" type="button">
-            <span aria-hidden="true">↻</span> Replay Introduction
-          </button>
+        <div class="teachers-focus-text" aria-live="polite" aria-atomic="true">
+          <span class="teachers-focus-role" id="teacherFocusRole"></span>
+          <span class="teachers-focus-caption" id="teachersStageCaption">Our teachers are getting ready to meet you.</span>
         </div>
+
+        <button class="teachers-replay-button" id="teachersReplayButton" type="button">
+          <span aria-hidden="true">↻</span> Replay Introduction
+        </button>
       </div>
     </section>
 
