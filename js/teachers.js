@@ -1,85 +1,92 @@
 (() => {
   "use strict";
 
-  const shell = document.querySelector(".teachers-showcase-shell");
-  if (!shell) return;
+  const stage = document.getElementById("teachersStage");
+  if (!stage) return;
 
   const replayButton = document.getElementById("teachersReplayButton");
+  const roleText = document.getElementById("teacherFocusRole");
   const caption = document.getElementById("teachersStageCaption");
-  const characters = [
-    { selector: ".teacher-character-sst", text: "SST / English Teacher — building strong understanding across subjects and language." },
-    { selector: ".teacher-character-maths", text: "Mathematics Teacher — helping students understand concepts step by step." },
-    { selector: ".teacher-character-science", text: "Science Teacher — making scientific concepts easier to explore." }
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+  const sequence = [
+    { at: 0, phase: "walking", role: "", caption: "Our teachers are arriving…" },
+    { at: 2650, phase: "group", role: "", caption: "Three teachers. One learning team." },
+    { at: 4300, phase: "focus-sst", role: "SST / ENGLISH TEACHER", caption: "Social Science and English" },
+    { at: 7300, phase: "focus-maths", role: "MATHEMATICS TEACHER", caption: "Concept clarity and problem solving" },
+    { at: 10300, phase: "focus-science", role: "SCIENCE TEACHER", caption: "Science through clear explanations" },
+    { at: 13300, phase: "final", role: "OUR DEDICATED TEACHERS", caption: "Learn · Prepare · Achieve" },
+    { at: 15800, phase: "done", role: "MEET OUR TEACHERS", caption: "Replay the introduction anytime." }
   ];
-  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  let replayTimer = null;
-  let captionTimers = [];
-  let started = false;
 
-  const clearTimers = () => {
-    if (replayTimer) window.clearTimeout(replayTimer);
-    captionTimers.forEach(window.clearTimeout);
-    captionTimers = [];
-  };
+  let timers = [];
+  let startedOnce = false;
+  let isRunning = false;
 
-  function setCaption(text) {
-    if (caption) caption.textContent = text;
+  // If an image ever fails to load, hide it cleanly instead of displaying its alt text.
+  stage.querySelectorAll(".teacher-character img").forEach((img) => {
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      img.closest(".teacher-character")?.classList.add("teacher-image-unavailable");
+    }, { once: true });
+  });
+
+  function clearSequence() {
+    timers.forEach((timer) => window.clearTimeout(timer));
+    timers = [];
   }
 
-  function playIntro() {
-    clearTimers();
-    shell.classList.remove("is-playing", "is-finished");
-    shell.querySelectorAll(".teacher-character").forEach((item) => item.classList.remove("is-highlighted"));
+  function setPhase(item) {
+    stage.dataset.phase = item.phase;
+    if (roleText) roleText.textContent = item.role;
+    if (caption) caption.textContent = item.caption;
+    if (item.phase !== "walking") stage.classList.remove("is-walking");
+    else stage.classList.add("is-walking");
+    if (item.phase === "done") isRunning = false;
+  }
+
+  function playIntroduction() {
+    clearSequence();
+    isRunning = true;
+    stage.classList.remove("is-walking");
+    stage.dataset.phase = "start";
+    if (roleText) roleText.textContent = "";
+    if (caption) caption.textContent = "Our teachers are getting ready…";
 
     if (reducedMotion) {
-      shell.classList.add("is-static");
-      setCaption("Meet our teachers: SST / English · Mathematics · Science.");
+      stage.dataset.phase = "final";
+      if (roleText) roleText.textContent = "SST / ENGLISH · MATHEMATICS · SCIENCE";
+      if (caption) caption.textContent = "Meet our teachers.";
+      isRunning = false;
       return;
     }
 
-    // Force reflow so Replay reliably restarts the full CSS timeline.
-    void shell.offsetWidth;
-    shell.classList.add("is-playing");
-    setCaption("Our teachers are arriving…");
+    // Force a layout pass so the entrance transition always restarts on Replay.
+    void stage.offsetWidth;
 
-    const phases = [
-      { at: 4100, index: 0 },
-      { at: 6000, index: 1 },
-      { at: 7300, index: 2 }
-    ];
-    phases.forEach(({ at, index }) => {
-      const timer = window.setTimeout(() => {
-        shell.querySelectorAll(".teacher-character").forEach((item) => item.classList.remove("is-highlighted"));
-        const active = shell.querySelector(characters[index].selector);
-        active?.classList.add("is-highlighted");
-        setCaption(characters[index].text);
-      }, at);
-      captionTimers.push(timer);
+    sequence.forEach((item) => {
+      const timer = window.setTimeout(() => setPhase(item), item.at);
+      timers.push(timer);
     });
-
-    replayTimer = window.setTimeout(() => {
-      shell.querySelectorAll(".teacher-character").forEach((item) => item.classList.remove("is-highlighted"));
-      shell.classList.remove("is-playing");
-      shell.classList.add("is-finished");
-      setCaption("Meet our faculty: SST / English · Mathematics · Science. Replay the introduction anytime.");
-    }, 8350);
   }
 
-  if (replayButton) replayButton.addEventListener("click", playIntro);
+  replayButton?.addEventListener("click", playIntroduction);
 
-  // Autoplay the walk-in only when the faculty section scrolls into view.
+  // Start once when the open stage is first brought into view.
   if ("IntersectionObserver" in window && !reducedMotion) {
     const observer = new IntersectionObserver((entries) => {
       const entry = entries[0];
-      if (entry?.isIntersecting && !started) {
-        started = true;
+      if (entry?.isIntersecting && !startedOnce) {
+        startedOnce = true;
         observer.disconnect();
-        playIntro();
+        playIntroduction();
       }
-    }, { threshold: 0.28, rootMargin: "0px 0px -5% 0px" });
-    observer.observe(shell);
+    }, { threshold: 0.34, rootMargin: "0px 0px -6% 0px" });
+    observer.observe(stage);
   } else {
-    started = true;
-    playIntro();
+    startedOnce = true;
+    playIntroduction();
   }
+
+  window.addEventListener("pagehide", clearSequence, { once: true });
 })();
