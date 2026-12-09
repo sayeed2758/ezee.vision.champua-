@@ -8,9 +8,9 @@
   const params = new URLSearchParams(location.search);
   const validClasses = [6, 7, 8, 9, 10];
   const subjectDefs = [
-    { id: "sst", name: "Social Science", short: "SST", icon: "🌍", note: "History · Geography · Civics", color: "sst" },
-    { id: "science", name: "Science", short: "Science", icon: "⚛", note: "Concepts · Understanding · Practice", color: "science" },
-    { id: "mathematics", name: "Mathematics", short: "Mathematics", icon: "∑", note: "Concepts · Formulae · Practice", color: "mathematics" }
+    { id: "mathematics", name: "Mathematics", short: "Mathematics", icon: "∑", note: "Concepts · Formulae · Practice", color: "mathematics", cover: "assets/vistaar-books/vistaar-mathematics.webp", detail: "Chapter-wise important questions, formula-based practice and exam-focused revision." },
+    { id: "science", name: "Science", short: "Science", icon: "⚛", note: "Concepts · Understanding · Practice", color: "science", cover: "assets/vistaar-books/vistaar-science.webp", detail: "Concept clarity, competency-based questions and structured chapter revision." },
+    { id: "sst", name: "Social Science", short: "SST", icon: "🌍", note: "History · Geography · Civics", color: "sst", cover: "assets/vistaar-books/vistaar-social-science.webp", detail: "History, Geography and Civics practice with chapter-wise exam preparation." }
   ];
   const escapeHTML = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const normalSubject = (v) => {
@@ -100,24 +100,54 @@
 
   function renderClassPage() {
     if (!validClasses.includes(cls)) { location.replace("index.html#resources"); return; }
-    document.title = `Class ${cls} Study Materials | EZEE VISION CHAMPUA`;
+    document.title = `Class ${cls} VISTAAR MIQ Books | EZEE VISION CHAMPUA`;
     $("portalBreadcrumb").innerHTML = `<a href="index.html">Home</a><i>›</i><a href="index.html#resources">Choose Class</a><i>›</i><b>Class ${cls}</b>`;
-    $("portalContent").innerHTML = `${titleBlock("YOUR STUDY MATERIAL LIBRARY", `CLASS ${cls} <span>LEARNING HUB</span>`, "Choose a subject to explore the VISTAAR MIQ Series and chapter-wise study materials.")}
-      <div class="portal-subject-grid">${subjectDefs.map((s, i) => `<a class="portal-subject-card subject-${s.color}" href="subject.html?class=${cls}&subject=${s.id}"><span class="portal-subject-number">0${i + 1}</span><span class="portal-subject-icon">${s.icon}</span><span class="portal-subject-copy"><b>${s.name}</b><small>${s.note}</small></span><span class="portal-card-arrow">↗</span></a>`).join("")}</div>
-      <div class="portal-info-strip"><span>✦</span> FREE LEARNING ACCESS <i></i> CLASS ${cls} <i></i> VISTAAR MIQ SERIES</div>`;
+    const cards = subjectDefs.map((item, index) => {
+      const subjectUrl = `subject.html?class=${cls}&subject=${item.id}`;
+      const accessUrl = `materials.html?class=${cls}&subject=${item.id}`;
+      return `<article class="portal-book-card subject-${item.color}">
+        <a class="portal-book-cover-link" href="${subjectUrl}" aria-label="View ${item.name} VISTAAR book details">
+          <div class="portal-book-cover-frame">
+            <img class="portal-book-cover" src="${item.cover}" alt="VISTAAR ${item.name} book cover" loading="${index === 0 ? "eager" : "lazy"}" decoding="async">
+            <span class="portal-book-class-label">CLASS ${cls}</span>
+            <span class="portal-book-series-label">VISTAAR MIQ</span>
+          </div>
+        </a>
+        <div class="portal-book-body">
+          <span class="portal-book-subject">${item.name}</span>
+          <h2>VISTAAR ${item.name}</h2>
+          <p>Class ${cls} · E-book (PDF)</p>
+          <div class="portal-book-price-row"><del>₹199</del><span class="portal-free-badge"><i>✦</i> FREE</span><small>STUDENT ACCESS</small></div>
+          <div class="portal-book-actions">
+            <a class="portal-book-access" href="${accessUrl}">Access <span aria-hidden="true">↗</span></a>
+            <a class="portal-book-details" href="${subjectUrl}">Details</a>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+    $("portalContent").innerHTML = `${titleBlock("VISTAAR MIQ · FREE STUDY LIBRARY", `CLASS ${cls} <span>BOOK COLLECTION</span>`, "Choose your subject book. Access opens the chapter-wise study PDFs; Details shows what is included.")}
+      <section class="portal-book-grid" aria-label="Class ${cls} VISTAAR subject books">${cards}</section>
+      <div class="portal-info-strip"><span>✦</span> 3 SUBJECT BOOKS <i></i> FREE STUDY ACCESS <i></i> CLASS ${cls}</div>`;
   }
 
   function renderSubjectPage() {
     if (!validClasses.includes(cls) || !subject) { location.replace("index.html#resources"); return; }
-    document.title = `${subject.name} Class ${cls} | EZEE VISION CHAMPUA`;
-    $("portalBreadcrumb").innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${cls}">Class ${cls}</a><i>›</i><b>${subject.name}</b>`;
+    document.title = `${subject.name} VISTAAR MIQ Details · Class ${cls} | EZEE VISION CHAMPUA`;
+    $("portalBreadcrumb").innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${cls}">Class ${cls}</a><i>›</i><b>${subject.name} Details</b>`;
     $("portalContent").innerHTML = `${backLink(`class.html?class=${cls}`, `Back to Class ${cls}`)}
-      ${titleBlock(`CLASS ${cls} · ${subject.short.toUpperCase()}`, `${subject.name.toUpperCase()} <span>STUDY HUB</span>`, "Your subject-wise learning space for chapter-wise Most Important Questions.")}
-      <section class="portal-series-card" aria-label="VISTAAR MIQ Series">
-        <div class="portal-series-glow"></div><div class="portal-series-lockup"><span>EZEE VISION CHAMPUA PRESENTS</span><small>95% ACCURACY QUESTIONS</small><h2>VISTAAR <em>SERIES</em></h2><b>${subject.name.toUpperCase()}</b><p>CHAPTER-WISE · SUBJECT-WISE · EXAM FOCUSED</p></div>
-        <a class="portal-primary-button" href="materials.html?class=${cls}&subject=${subject.id}">Explore VISTAAR MIQ Materials <span>↗</span></a>
+      ${titleBlock(`CLASS ${cls} · VISTAAR MIQ SERIES`, `${subject.name.toUpperCase()} <span>BOOK DETAILS</span>`, "A focused study collection by EZEE VISION CHAMPUA. Open Access to read the available chapter PDFs.")}
+      <section class="portal-book-detail-card subject-${subject.color}">
+        <div class="portal-book-detail-cover"><img src="${subject.cover}" alt="VISTAAR ${subject.name} book cover"><span class="portal-book-class-label">CLASS ${cls}</span></div>
+        <div class="portal-book-detail-copy">
+          <span class="portal-book-detail-kicker">EZEE VISION CHAMPUA PRESENTS</span>
+          <h2>VISTAAR MIQ <em>${subject.name.toUpperCase()}</em></h2>
+          <p>${escapeHTML(subject.detail)}</p>
+          <ul><li>Chapter-wise Most Important Questions</li><li>Competency-based practice</li><li>Exam-oriented revision material</li></ul>
+          <div class="portal-book-price-row"><del>₹199</del><span class="portal-free-badge"><i>✦</i> FREE</span><small>CLASS ${cls} ACCESS</small></div>
+          <a class="portal-primary-button portal-detail-access" href="materials.html?class=${cls}&subject=${subject.id}">Access Study Materials <span>↗</span></a>
+        </div>
       </section>
-      <div class="portal-info-strip"><span>✦</span> CLASS ${cls} <i></i> ${subject.name.toUpperCase()} <i></i> MOST IMPORTANT QUESTIONS</div>`;
+      <div class="portal-info-strip"><span>✦</span> ${subject.name.toUpperCase()} <i></i> CLASS ${cls} <i></i> VISTAAR MIQ</div>`;
   }
 
   async function renderMaterialsPage() {
@@ -182,9 +212,14 @@
   let pageNumber = 1;
   let zoomFactor = 1;
   let basePdfBytes = null;
+  let readerMode = "slide";
+  let scrollPageObserver = null;
+  const scrollPageTasks = new Map();
   const setNotice = (text, error = false) => {
     const node = $("pdfPortalNotice"); if (!node) return;
-    node.textContent = text; node.classList.toggle("is-error", error);
+    node.textContent = text || "";
+    node.hidden = !text;
+    node.classList.toggle("is-error", error);
   };
   function getFirebaseConfig() {
     const f = config.firebase || {};
@@ -316,40 +351,166 @@
       $("pdfTotalPages").textContent = String(pdfDocument.numPages);
       $("pdfPageCount").hidden = false;
       $("pdfCanvasStage").hidden = false;
+      $("pdfScrollStage").hidden = true;
+      setReaderMode("slide");
       await renderPdfPage();
-      setNotice("Watermarked PDF ready. Use the page controls to read through the document.");
+      setNotice("");
     } catch (error) {
       $("pdfCanvasStage").hidden = true;
       setNotice(error.message || "Unable to load this PDF. Please try again later.", true);
     }
   }
 
-  async function renderPdfPage() {
-    if (!pdfDocument) return;
-    const page = await pdfDocument.getPage(pageNumber);
-    const stage = $("pdfPageCanvas");
-    const frameWidth = stage.parentElement?.parentElement?.clientWidth || window.innerWidth;
-    const maxWidth = Math.max(260, Math.min(1000, frameWidth - 24));
-    const unscaled = page.getViewport({ scale: 1 });
-    const scale = Math.min(1.8, (maxWidth / unscaled.width) * zoomFactor);
-    const viewport = page.getViewport({ scale });
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    stage.width = Math.floor(viewport.width * dpr);
-    stage.height = Math.floor(viewport.height * dpr);
-    stage.style.width = `${Math.floor(viewport.width)}px`;
-    stage.style.height = `${Math.floor(viewport.height)}px`;
-    const context = stage.getContext("2d", { alpha: false });
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    await page.render({ canvasContext: context, viewport }).promise;
+  function watermarkMarkup() {
+    const marks = Array.from({ length: 18 }, () => `<span>EZEE VISION CHAMPUA</span>`).join("");
+    return `<div class="pdf-page-watermark" aria-hidden="true">${marks}<b>EZEE VISION CHAMPUA</b></div>`;
+  }
+
+  function updatePageIndicator() {
+    if (!$("pdfCurrentPage")) return;
     $("pdfCurrentPage").textContent = String(pageNumber);
     $("pdfPrevPage").disabled = pageNumber <= 1;
-    $("pdfNextPage").disabled = pageNumber >= pdfDocument.numPages;
+    $("pdfNextPage").disabled = !pdfDocument || pageNumber >= pdfDocument.numPages;
   }
-  $("pdfPrevPage")?.addEventListener("click", async () => { if (pageNumber > 1) { pageNumber--; await renderPdfPage(); } });
-  $("pdfNextPage")?.addEventListener("click", async () => { if (pdfDocument && pageNumber < pdfDocument.numPages) { pageNumber++; await renderPdfPage(); } });
-  $("pdfZoomIn")?.addEventListener("click", async () => { zoomFactor = Math.min(1.7, zoomFactor + 0.15); await renderPdfPage(); });
-  $("pdfZoomOut")?.addEventListener("click", async () => { zoomFactor = Math.max(.75, zoomFactor - 0.15); await renderPdfPage(); });
-  window.addEventListener("resize", () => { if (pdfDocument) renderPdfPage().catch(() => {}); }, { passive: true });
+
+  async function renderCanvasPage(targetPage, canvas) {
+    if (!pdfDocument || !canvas) return;
+    const taskKey = `${targetPage}:${canvas.id || canvas.dataset.pageCanvas || "scroll"}`;
+    if (scrollPageTasks.has(taskKey)) return scrollPageTasks.get(taskKey);
+    const task = (async () => {
+      const page = await pdfDocument.getPage(targetPage);
+      const viewer = canvas.closest(".pdf-canvas-stage, .pdf-scroll-stage") || canvas.parentElement;
+      const viewerWidth = viewer?.clientWidth || window.innerWidth;
+      const maxWidth = Math.max(280, Math.min(1600, viewerWidth - 20));
+      const unscaled = page.getViewport({ scale: 1 });
+      const scale = Math.min(2.2, (maxWidth / unscaled.width) * zoomFactor);
+      const viewport = page.getViewport({ scale });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+      const shell = canvas.parentElement;
+      if (shell?.classList.contains("pdf-page-shell")) {
+        shell.style.width = `${Math.floor(viewport.width)}px`;
+        shell.style.height = `${Math.floor(viewport.height)}px`;
+      }
+      const context = canvas.getContext("2d", { alpha: false });
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      await page.render({ canvasContext: context, viewport }).promise;
+      canvas.dataset.rendered = "true";
+    })();
+    scrollPageTasks.set(taskKey, task);
+    try { await task; }
+    finally { scrollPageTasks.delete(taskKey); }
+  }
+
+  async function renderPdfPage() {
+    if (!pdfDocument || readerMode !== "slide") return;
+    const canvas = $("pdfPageCanvas");
+    await renderCanvasPage(pageNumber, canvas);
+    updatePageIndicator();
+  }
+
+  function buildContinuousPages() {
+    const stage = $("pdfScrollStage");
+    if (!stage || !pdfDocument || stage.dataset.built === "true") return;
+    stage.innerHTML = Array.from({ length: pdfDocument.numPages }, (_, index) => {
+      const number = index + 1;
+      return `<article class="pdf-page-shell pdf-scroll-page" data-page-shell="${number}" aria-label="PDF page ${number}">
+        <canvas data-page-canvas="${number}" aria-label="PDF page ${number}"></canvas>${watermarkMarkup()}
+      </article>`;
+    }).join("");
+    stage.dataset.built = "true";
+  }
+
+  async function renderContinuousPage(number) {
+    const canvas = $("pdfScrollStage")?.querySelector(`[data-page-canvas="${number}"]`);
+    if (!canvas || canvas.dataset.rendered === "true" || canvas.dataset.rendering === "true") return;
+    canvas.dataset.rendering = "true";
+    try { await renderCanvasPage(number, canvas); }
+    catch (error) { setNotice(error.message || `Unable to render page ${number}.`, true); }
+    finally { canvas.dataset.rendering = "false"; }
+  }
+
+  function observeContinuousPages() {
+    const stage = $("pdfScrollStage");
+    if (!stage || !pdfDocument) return;
+    if (scrollPageObserver) scrollPageObserver.disconnect();
+    if (!("IntersectionObserver" in window)) {
+      for (let n = 1; n <= pdfDocument.numPages; n++) renderContinuousPage(n);
+      return;
+    }
+    scrollPageObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const number = Number(entry.target.dataset.pageShell || 0);
+        if (!number) return;
+        if (entry.isIntersecting) renderContinuousPage(number);
+        if (entry.intersectionRatio >= 0.35) {
+          pageNumber = number;
+          updatePageIndicator();
+        }
+      });
+    }, { root: stage, rootMargin: "650px 0px", threshold: [0, 0.15, 0.35, 0.6] });
+    stage.querySelectorAll(".pdf-scroll-page").forEach((node) => scrollPageObserver.observe(node));
+  }
+
+  function resetContinuousCanvases() {
+    const stage = $("pdfScrollStage");
+    if (!stage) return;
+    stage.querySelectorAll("canvas[data-page-canvas]").forEach((canvas) => {
+      canvas.dataset.rendered = "false";
+      canvas.dataset.rendering = "false";
+      canvas.width = 0;
+      canvas.height = 0;
+      canvas.style.width = "";
+      canvas.style.height = "";
+      if (canvas.parentElement) {
+        canvas.parentElement.style.width = "";
+        canvas.parentElement.style.height = "";
+      }
+    });
+    scrollPageTasks.clear();
+    observeContinuousPages();
+  }
+
+  function setReaderMode(mode) {
+    readerMode = mode === "scroll" ? "scroll" : "slide";
+    const slide = $("pdfModeSlide");
+    const scroll = $("pdfModeScroll");
+    const slideControls = $("pdfSlideControls");
+    if (slide) { slide.classList.toggle("is-active", readerMode === "slide"); slide.setAttribute("aria-pressed", String(readerMode === "slide")); }
+    if (scroll) { scroll.classList.toggle("is-active", readerMode === "scroll"); scroll.setAttribute("aria-pressed", String(readerMode === "scroll")); }
+    if (slideControls) slideControls.hidden = readerMode !== "slide";
+    $("pdfCanvasStage").hidden = readerMode !== "slide";
+    $("pdfScrollStage").hidden = readerMode !== "scroll";
+    if (readerMode === "scroll" && pdfDocument) {
+      buildContinuousPages();
+      observeContinuousPages();
+      renderContinuousPage(pageNumber || 1);
+    } else if (pdfDocument) {
+      if (scrollPageObserver) scrollPageObserver.disconnect();
+      renderPdfPage().catch((error) => setNotice(error.message || "Unable to render this page.", true));
+    }
+  }
+
+  $("pdfModeSlide")?.addEventListener("click", () => setReaderMode("slide"));
+  $("pdfModeScroll")?.addEventListener("click", () => setReaderMode("scroll"));
+  $("pdfPrevPage")?.addEventListener("click", async () => { if (readerMode === "slide" && pageNumber > 1) { pageNumber--; await renderPdfPage(); } });
+  $("pdfNextPage")?.addEventListener("click", async () => { if (readerMode === "slide" && pdfDocument && pageNumber < pdfDocument.numPages) { pageNumber++; await renderPdfPage(); } });
+  $("pdfZoomIn")?.addEventListener("click", async () => {
+    zoomFactor = Math.min(1.7, zoomFactor + 0.15);
+    if (readerMode === "slide") await renderPdfPage(); else resetContinuousCanvases();
+  });
+  $("pdfZoomOut")?.addEventListener("click", async () => {
+    zoomFactor = Math.max(.75, zoomFactor - 0.15);
+    if (readerMode === "slide") await renderPdfPage(); else resetContinuousCanvases();
+  });
+  window.addEventListener("resize", () => {
+    if (!pdfDocument) return;
+    if (readerMode === "slide") renderPdfPage().catch(() => {});
+    else resetContinuousCanvases();
+  }, { passive: true });
 
   $("pdfDownloadButton")?.addEventListener("click", async () => {
     if (!currentUser) { openSignIn(); return; }
