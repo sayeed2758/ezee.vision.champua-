@@ -146,32 +146,21 @@
     </section>
 
 
-    <section class="teachers-intro-section" id="teachers" aria-labelledby="teachersTitle">
+    <section class="teachers-intro-section section-grid" id="teachers" aria-labelledby="teachersTitle">
       <div class="teachers-open-stage" id="teachersStage" data-phase="start">
-        <div class="teachers-stage-lights" aria-hidden="true"></div>
-        <div class="teachers-stage-floor" aria-hidden="true"></div>
+        <div class="teachers-stage-glow" aria-hidden="true"></div>
         <div class="teachers-open-heading">
           <span>EZEE VISION CHAMPUA PRESENTS</span>
           <h2 id="teachersTitle">MEET OUR <strong>TEACHERS</strong></h2>
+          <p class="teachers-stage-subtitle">Three mentors. One learning journey.</p>
         </div>
-
-        <div class="teachers-actors" aria-label="Our teachers walk onto the stage and are introduced one by one">
-          <figure class="teacher-character teacher-character-sst">
-            <img src="assets/teachers/teacher-sst.webp" alt="" width="544" height="1536" decoding="async" fetchpriority="high" draggable="false">
-          </figure>
-          <figure class="teacher-character teacher-character-maths">
-            <img src="assets/teachers/teacher-mathematics.webp" alt="" width="475" height="1536" decoding="async" fetchpriority="high" draggable="false">
-          </figure>
-          <figure class="teacher-character teacher-character-science">
-            <img src="assets/teachers/teacher-science.webp" alt="" width="420" height="976" decoding="async" fetchpriority="high" draggable="false">
-          </figure>
+        <div class="teachers-actors" id="teachersActors" aria-label="Three animated teacher characters walk in, welcome students with books, and introduce their subjects">
+          <!-- Avatar bodies, walk cycles and book poses are drawn in SVG/HTML/CSS by js/teachers.js. Only the face crops use the supplied teacher photos. -->
         </div>
-
         <div class="teachers-focus-text" aria-live="polite" aria-atomic="true">
           <span class="teachers-focus-role" id="teacherFocusRole"></span>
-          <span class="teachers-focus-caption" id="teachersStageCaption">Our teachers are getting ready to meet you.</span>
+          <span class="teachers-focus-caption" id="teachersStageCaption">Our teachers are getting ready to welcome you.</span>
         </div>
-
         <button class="teachers-replay-button" id="teachersReplayButton" type="button">
           <span aria-hidden="true">↻</span> Replay Introduction
         </button>
