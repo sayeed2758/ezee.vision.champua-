@@ -58,6 +58,25 @@
 .portal-coming-soon h2 { margin:8px 0 5px; color:#202128; font-size:clamp(19px,3vw,25px); font-weight:900; }
 .portal-coming-soon p { max-width:490px; margin:0 auto 16px; color:#777165; font-size:12px; line-height:1.65; }
 .portal-reader-note { margin:17px 0 0; color:#777165; font-size:10px; text-align:center; }
+
+/* VISTAAR resource type switch — MIQ and Short Notes */
+.portal-resource-tabs { width:min(100%,760px); margin:0 auto 13px; padding:5px; display:grid; grid-template-columns:1fr 1fr; gap:6px; border:1px solid rgba(173,145,78,.24); border-radius:16px; background:rgba(255,255,255,.74); box-shadow:0 8px 22px rgba(45,39,22,.045); }
+.portal-resource-tab { min-width:0; min-height:61px; padding:9px 12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:0; border-radius:12px; color:#4b4539; background:transparent; cursor:pointer; transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease; }
+.portal-resource-tab:hover { transform:translateY(-1px); background:rgba(245,236,211,.72); }
+.portal-resource-tab.is-active { color:#fff; background:linear-gradient(125deg,#102e5d,#1c477a); box-shadow:0 5px 13px rgba(16,46,93,.2); }
+.portal-resource-tab-title { font-size:12px; font-weight:950; letter-spacing:.8px; }
+.portal-resource-tab small { color:#817765; font-size:9px; font-weight:700; }
+.portal-resource-tab.is-active small { color:rgba(255,255,255,.78); }
+body.dark-theme .portal-resource-tabs { background:rgba(29,35,47,.94); border-color:rgba(255,255,255,.12); }
+body.dark-theme .portal-resource-tab { color:#e4dece; }
+body.dark-theme .portal-resource-tab.is-active { color:#fff; }
+@media (max-width:420px) {
+  .portal-resource-tabs { gap:4px; padding:4px; }
+  .portal-resource-tab { min-height:56px; padding:8px 5px; }
+  .portal-resource-tab-title { font-size:10px; letter-spacing:.4px; }
+  .portal-resource-tab small { font-size:8px; }
+}
+
 /* Dedicated PDF portal */
 .pdf-portal-heading { margin-bottom:17px; }
 .pdf-portal-toolbar { padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid rgba(152,122,51,.22); border-bottom:0; border-radius:17px 17px 0 0; background:rgba(255,253,248,.95); }
@@ -74,9 +93,9 @@
 .pdf-canvas-stage { position:relative; min-height:65vh; padding:18px; display:grid; place-items:start center; overflow:auto; border:1px solid rgba(152,122,51,.2); border-top:0; border-radius:0 0 17px 17px; background:rgba(224,220,209,.82); box-shadow:0 18px 45px rgba(34,31,24,.12); }
 .pdf-page-shell { position:relative; width:max-content; max-width:100%; margin:0 auto; background:#fff; box-shadow:0 12px 36px rgba(0,0,0,.18); }
 .pdf-page-shell canvas { display:block; max-width:100%; height:auto; background:#fff; }
-.pdf-page-watermark { position:absolute; inset:0; overflow:hidden; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); align-items:center; justify-items:center; pointer-events:none; user-select:none; }
-.pdf-page-watermark span { color:rgba(22,32,48,.15); font-size:clamp(9px,1.1vw,14px); font-weight:950; letter-spacing:1px; white-space:nowrap; transform:rotate(-28deg); }
-.pdf-page-watermark b { position:absolute; inset:0; display:grid; place-items:center; color:rgba(22,32,48,.12); font-size:clamp(20px,3vw,38px); font-weight:950; letter-spacing:2px; text-align:center; transform:rotate(-28deg); }
+.pdf-watermark-pattern { position:absolute; inset:-5%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); align-items:center; justify-items:center; }
+.pdf-watermark-pattern span { color:rgba(22,32,48,.105); font-size:clamp(7px,.8vw,11px); font-weight:950; letter-spacing:.7px; white-space:nowrap; transform:rotate(-28deg); }
+.pdf-watermark-center { position:absolute; left:50%; top:50%; max-width:96%; color:rgba(15,31,58,.19); font-family:Arial,Helvetica,sans-serif; font-size:clamp(25px,5.4vw,50px); font-weight:1000; letter-spacing:1.2px; line-height:1; text-align:center; white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.16); -webkit-text-stroke:.3px rgba(15,31,58,.08); transform:translate(-50%,-50%) rotate(-28deg); }
 .pdf-portal-notice { min-height:20px; margin:12px 2px 0; color:#71664d; font-size:10px; line-height:1.55; }
 .pdf-portal-notice.is-error { color:#a52b24; }
 .pdf-portal-footnote { margin-top:8px; color:#82796a; font-size:10px; line-height:1.6; }
@@ -96,9 +115,9 @@
   .pdf-portal-toolbar { align-items:flex-start; flex-direction:column; }
   .pdf-portal-actions { width:100%; justify-content:space-between; }
   .pdf-canvas-stage { min-height:55vh; padding:8px; }
-  .pdf-page-watermark { grid-template-rows:repeat(5,minmax(0,1fr)); }
-  .pdf-page-watermark span { font-size:8px; }
-  .pdf-page-watermark b { font-size:18px; }
+  .pdf-watermark-pattern { grid-template-rows:repeat(5,minmax(0,1fr)); }
+  .pdf-watermark-pattern span { font-size:7px; }
+  .pdf-watermark-center { font-size:clamp(23px,6vw,34px); letter-spacing:.65px; }
 }
 @media (prefers-reduced-motion:reduce) { .portal-subject-card,.portal-primary-button,.portal-back-link { transition:none; } }
 body.dark-theme .portal-main { background-color:#151a24; background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% 18%,rgba(248,195,73,.08),transparent 58%); }
@@ -276,10 +295,11 @@ body[data-portal-page="pdf"] .pdf-reader-main-wrap { width:100%; max-width:none;
 .pdf-canvas-stage,.pdf-scroll-stage { width:100%; height:100%; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
 .pdf-canvas-stage { padding:12px 8px 22px; display:flex; align-items:flex-start; justify-content:center; }
 .pdf-page-shell { position:relative; flex:0 0 auto; width:max-content; max-width:none; margin:0 auto; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.17); }
-.pdf-page-shell canvas { display:block; max-width:none; height:auto; background:#fff; }
-.pdf-page-watermark { position:absolute; inset:0; overflow:hidden; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); align-items:center; justify-items:center; pointer-events:none; user-select:none; }
-.pdf-page-watermark span { color:rgba(22,32,48,.13); font-size:clamp(7px,.85vw,12px); font-weight:950; letter-spacing:.7px; white-space:nowrap; transform:rotate(-28deg); }
-.pdf-page-watermark b { position:absolute; inset:0; display:grid; place-items:center; color:rgba(22,32,48,.11); font-size:clamp(17px,2.4vw,32px); font-weight:950; letter-spacing:1.4px; text-align:center; transform:rotate(-28deg); }
+.pdf-page-shell canvas { position:relative; z-index:0; display:block; max-width:none; height:auto; background:#fff; }
+.pdf-page-watermark { position:absolute; z-index:2; inset:0; overflow:hidden; pointer-events:none; user-select:none; }
+.pdf-watermark-pattern { position:absolute; inset:-5%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); align-items:center; justify-items:center; }
+.pdf-watermark-pattern span { color:rgba(22,32,48,.105); font-size:clamp(7px,.8vw,11px); font-weight:950; letter-spacing:.7px; white-space:nowrap; transform:rotate(-28deg); }
+.pdf-watermark-center { position:absolute; left:50%; top:50%; max-width:96%; color:rgba(15,31,58,.19); font-family:Arial,Helvetica,sans-serif; font-size:clamp(25px,5.4vw,50px); font-weight:1000; letter-spacing:1.2px; line-height:1; text-align:center; white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.16); -webkit-text-stroke:.3px rgba(15,31,58,.08); transform:translate(-50%,-50%) rotate(-28deg); }
 .pdf-scroll-stage { display:flex; flex-direction:column; align-items:center; gap:14px; padding:12px 8px 24px; }
 .pdf-scroll-page { margin:0 auto; }
 .pdf-portal-notice { flex:0 0 auto; margin:0; padding:5px 10px; border-radius:9px; color:#71664d; background:rgba(255,253,248,.88); font-size:10px; line-height:1.4; text-align:center; }
@@ -332,9 +352,9 @@ body[data-portal-page="pdf"].dark-theme .pdf-page-indicator { color:#eee7d7; }
   .pdf-canvas-stage,.pdf-scroll-stage { scrollbar-gutter:auto; }
   .pdf-canvas-stage { padding:7px 4px 16px; }
   .pdf-scroll-stage { gap:9px; padding:8px 4px 18px; }
-  .pdf-page-watermark { grid-template-rows:repeat(5,minmax(0,1fr)); }
-  .pdf-page-watermark span { font-size:7px; }
-  .pdf-page-watermark b { font-size:16px; }
+  .pdf-watermark-pattern { grid-template-rows:repeat(5,minmax(0,1fr)); }
+  .pdf-watermark-pattern span { font-size:7px; }
+  .pdf-watermark-center { font-size:clamp(22px,6vw,32px); letter-spacing:.5px; }
 }
 @media (max-width:390px) {
   .portal-book-price-row small { display:none; }
