@@ -171,13 +171,22 @@
 
   async function renderMaterialsPage() {
     if (!validClasses.includes(cls) || !subject) { location.replace("index.html#resources"); return; }
-    document.title = `${subject.name} Class ${cls} VISTAAR MIQ Materials | EZEE VISION CHAMPUA`;
-    $("portalBreadcrumb").innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${cls}">Class ${cls}</a><i>›</i><a href="subject.html?class=${cls}&subject=${subject.id}">${subject.name}</a><i>›</i><b>VISTAAR MIQ</b>`;
+    document.title = `${subject.name} Class ${cls} Study Materials | EZEE VISION CHAMPUA`;
+    $("portalBreadcrumb").innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${cls}">Class ${cls}</a><i>›</i><a href="subject.html?class=${cls}&subject=${subject.id}">${subject.name}</a><i>›</i><b>Study Materials</b>`;
 
-    const shell = (cards) => `${backLink(`subject.html?class=${cls}&subject=${subject.id}`, `Back to ${subject.name}`)}
-      ${titleBlock(`CLASS ${cls} · ${subject.name.toUpperCase()}`, `VISTAAR MIQ <span>MATERIALS</span>`, "Select a chapter PDF to open it inside the EZEE VISION CHAMPUA reader portal.")}
-      <div class="portal-series-mini"><b>VISTAAR</b><span>95% ACCURACY QUESTIONS</span><small>EZEE VISION CHAMPUA</small></div>
-      <section class="portal-chapter-search-panel" role="search" aria-label="Search chapters">
+    const initialKind = params.get("type") === "short-notes" ? "short-notes" : "miq";
+    const shell = () => `${backLink(`subject.html?class=${cls}&subject=${subject.id}`, `Back to ${subject.name}`)}
+      ${titleBlock(`CLASS ${cls} · ${subject.name.toUpperCase()}`, `VISTAAR MIQ <span>& SHORT NOTES</span>`, "Choose the study format you need. Your chapter PDFs open inside the EZEE VISION CHAMPUA reader portal.")}
+      <div class="portal-series-mini"><b>VISTAAR</b><span>MIQ · SHORT NOTES · QUICK REVISION</span><small>EZEE VISION CHAMPUA</small></div>
+      <div class="portal-resource-tabs" role="tablist" aria-label="Choose study material type">
+        <button class="portal-resource-tab${initialKind === "miq" ? " is-active" : ""}" id="miqResourceTab" type="button" role="tab" aria-selected="${initialKind === "miq"}" data-resource-kind="miq">
+          <span class="portal-resource-tab-title">VISTAAR MIQ</span><small>Most Important Questions</small>
+        </button>
+        <button class="portal-resource-tab${initialKind === "short-notes" ? " is-active" : ""}" id="shortNotesResourceTab" type="button" role="tab" aria-selected="${initialKind === "short-notes"}" data-resource-kind="short-notes">
+          <span class="portal-resource-tab-title">SHORT NOTES</span><small>Quick chapter revision</small>
+        </button>
+      </div>
+      <section class="portal-chapter-search-panel" role="search" aria-label="Search study materials">
         <label class="portal-chapter-search-label" for="chapterSearchInput">FIND YOUR CHAPTER</label>
         <div class="portal-chapter-search-field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -191,11 +200,11 @@
         </div>
         <p class="portal-chapter-search-count" id="chapterSearchCount" aria-live="polite"></p>
       </section>
-      <div class="portal-material-list" id="portalMaterialList">${cards}</div>
+      <div class="portal-material-list" id="portalMaterialList" aria-live="polite"></div>
       <div class="portal-search-empty" id="portalSearchEmpty" hidden><b>No chapter found</b><span>Try another chapter name or clear your search.</span></div>
       <p class="portal-reader-note">All available PDFs open inside this website. Original Google Drive links are not displayed to students.</p>`;
 
-    $("portalContent").innerHTML = shell(`<div class="portal-coming-soon"><span class="portal-coming-icon">◌</span><small>CONNECTING TO THE PRIVATE LIBRARY</small><h2>Loading ${escapeHTML(subject.name)} materials…</h2><p>Fetching the latest PDFs from the EZEE VISION CHAMPUA Google Drive library.</p></div>`);
+    $("portalContent").innerHTML = shell() + `<div class="portal-coming-soon"><span class="portal-coming-icon">◌</span><small>CONNECTING TO THE PRIVATE LIBRARY</small><h2>Loading ${escapeHTML(subject.name)} materials…</h2><p>Fetching VISTAAR MIQ and Short Notes PDFs from the EZEE VISION CHAMPUA Google Drive library.</p></div>`;
 
     try {
       if (!driveRootFolderId) throw new Error("Google Drive main folder ID is not configured in js/config.js.");
@@ -205,7 +214,7 @@
       const expectedClassName = normalFolderName(`Class ${cls}`);
       const classFolder = rootItems.find((item) => isDriveFolder(item) && normalFolderName(item.name) === expectedClassName);
       if (!classFolder) {
-        $("portalContent").innerHTML = shell(`<div class="portal-coming-soon"><span class="portal-coming-icon">✦</span><small>VISTAAR MIQ SERIES</small><h2>Class ${cls} folder is not available yet</h2><p>The Class ${cls} folder was not found in the configured Google Drive library.</p><span class="coming-soon-pill">COMING SOON</span></div>`);
+        $("portalContent").innerHTML = shell() + `<div class="portal-coming-soon"><span class="portal-coming-icon">✦</span><small>VISTAAR STUDY LIBRARY</small><h2>Class ${cls} folder is not available yet</h2><p>The Class ${cls} folder was not found in the configured Google Drive library.</p><span class="coming-soon-pill">COMING SOON</span></div>`;
         return;
       }
 
@@ -213,59 +222,110 @@
       const classItems = await listDriveFolder(classFolder.id);
       const subjectFolder = classItems.find((item) => isDriveFolder(item) && normalSubject(item.name) === subject.id);
       if (!subjectFolder) {
-        $("portalContent").innerHTML = shell(`<div class="portal-coming-soon"><span class="portal-coming-icon">✦</span><small>VISTAAR MIQ SERIES</small><h2>${escapeHTML(subject.name)} materials are coming soon</h2><p>The ${escapeHTML(subject.name)} folder has not been added inside Class ${cls} yet.</p><span class="coming-soon-pill">COMING SOON</span></div>`);
+        $("portalContent").innerHTML = shell() + `<div class="portal-coming-soon"><span class="portal-coming-icon">✦</span><small>VISTAAR STUDY LIBRARY</small><h2>${escapeHTML(subject.name)} materials are coming soon</h2><p>The ${escapeHTML(subject.name)} folder has not been added inside Class ${cls} yet.</p><span class="coming-soon-pill">COMING SOON</span></div>`;
         return;
       }
 
-      // PDFs are read directly from the selected subject folder. Uploading a new PDF
-      // to Drive makes it appear here automatically; no EV_RESOURCES entry is needed.
-      const driveItems = await listDriveFolder(subjectFolder.id);
-      const pdfs = driveItems.filter(isDrivePdf).sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), undefined, { numeric: true, sensitivity: "base" }));
+      // Legacy MIQ PDFs stay directly inside the subject folder. Short Notes are
+      // automatically discovered inside a child folder named "Short Notes" or "Notes".
+      const subjectItems = await listDriveFolder(subjectFolder.id);
+      const directPdfs = subjectItems.filter(isDrivePdf);
+      const shortNameMatch = (name) => {
+        const key = normalFolderName(name);
+        return key === "notes" || key === "shortnote" || key === "shortnotes" || key.startsWith("shortnotespdf");
+      };
+      const shortNotesFolders = subjectItems.filter((item) => isDriveFolder(item) && shortNameMatch(item.name));
+      const shortFolderResults = await Promise.all(shortNotesFolders.map((folder) => listDriveFolder(folder.id)));
+      const shortFolderPdfs = shortFolderResults.flat().filter(isDrivePdf);
+      const isShortNamedPdf = (file) => /short[\s_-]*notes?/i.test(String(file.name || ""));
+      const shortNotesPdfs = [...new Map([...shortFolderPdfs, ...directPdfs.filter(isShortNamedPdf)].map((file) => [file.id, file])).values()];
+      const miqPdfs = directPdfs.filter((file) => !isShortNamedPdf(file));
+      const sortPdfs = (files) => files.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), undefined, { numeric: true, sensitivity: "base" }));
+      sortPdfs(miqPdfs);
+      sortPdfs(shortNotesPdfs);
 
-      const cards = pdfs.length ? pdfs.map((file) => {
-        const title = String(file.name || "Study Material").replace(/\.pdf$/i, "");
-        const link = `pdf.html?fileId=${encodeURIComponent(file.id)}&class=${cls}&subject=${encodeURIComponent(subject.id)}&title=${encodeURIComponent(title)}`;
-        return `<article class="portal-material-card is-available" data-chapter-search="${escapeHTML(title.toLocaleLowerCase())}"><span class="portal-material-icon">▤</span><div class="portal-material-copy"><small>VISTAAR MIQ SERIES · CHAPTER-WISE PDF</small><h3>${escapeHTML(title)}</h3><p>${escapeHTML(formatFileSize(file.size))} · EZEE VISION CHAMPUA</p></div><a class="portal-material-action" href="${link}">READ ONLINE ↗</a></article>`;
-      }).join("") : `<div class="portal-coming-soon"><span class="portal-coming-icon">✦</span><small>VISTAAR MIQ SERIES</small><h2>Chapter materials are coming soon</h2><p>Class ${cls} ${escapeHTML(subject.name)} chapter-wise PDFs will appear here as soon as they are uploaded to the subject folder in Google Drive.</p><span class="coming-soon-pill">COMING SOON</span></div>`;
+      $("portalContent").innerHTML = shell();
+      const listNode = $("portalMaterialList");
+      const searchInput = $("chapterSearchInput");
+      const clearSearch = $("chapterSearchClear");
+      const searchCount = $("chapterSearchCount");
+      const emptyState = $("portalSearchEmpty");
+      const tip = $("chapterSearchTip");
+      const tipDismiss = $("chapterSearchTipDismiss");
+      const hintKey = "ev-vistaar-chapter-search-tip-v1";
+      const dismissTip = () => {
+        if (tip) tip.hidden = true;
+        try { localStorage.setItem(hintKey, "seen"); } catch (_) {}
+      };
+      try { if (!localStorage.getItem(hintKey) && tip) tip.hidden = false; } catch (_) { if (tip) tip.hidden = false; }
+      tipDismiss?.addEventListener("click", dismissTip);
+      searchInput?.addEventListener("focus", dismissTip, { once: true });
 
-      $("portalContent").innerHTML = shell(cards);
-      if (pdfs.length) {
-        const searchInput = $("chapterSearchInput");
-        const clearSearch = $("chapterSearchClear");
-        const searchCount = $("chapterSearchCount");
-        const emptyState = $("portalSearchEmpty");
-        const chapterCards = Array.from(document.querySelectorAll("#portalMaterialList [data-chapter-search]"));
-        const tip = $("chapterSearchTip");
-        const tipDismiss = $("chapterSearchTipDismiss");
-        const hintKey = "ev-vistaar-chapter-search-tip-v1";
-        const dismissTip = () => {
-          if (tip) tip.hidden = true;
-          try { localStorage.setItem(hintKey, "seen"); } catch (_) {}
-        };
-        try { if (!localStorage.getItem(hintKey) && tip) tip.hidden = false; } catch (_) { if (tip) tip.hidden = false; }
-        tipDismiss?.addEventListener("click", dismissTip);
-        searchInput?.addEventListener("focus", dismissTip, { once: true });
-        const filterChapters = () => {
-          const query = String(searchInput?.value || "").trim().toLocaleLowerCase();
-          const terms = query.split(/\s+/).filter(Boolean);
-          let visible = 0;
-          chapterCards.forEach((card) => {
-            const titleText = String(card.dataset.chapterSearch || "");
-            const match = !terms.length || terms.every((term) => titleText.includes(term));
-            card.classList.toggle("is-search-hidden", !match);
-            if (match) visible++;
-          });
-          if (clearSearch) clearSearch.hidden = !query;
-          if (emptyState) emptyState.hidden = visible !== 0;
-          if (searchCount) searchCount.textContent = query ? `${visible} of ${chapterCards.length} chapters found` : `${chapterCards.length} ${chapterCards.length === 1 ? "chapter" : "chapters"} available`;
-        };
-        searchInput?.addEventListener("input", () => { dismissTip(); filterChapters(); });
-        clearSearch?.addEventListener("click", () => { if (searchInput) { searchInput.value = ""; filterChapters(); searchInput.focus(); } });
+      let activeKind = initialKind;
+      let currentCards = [];
+      const renderSelectedKind = (kind) => {
+        activeKind = kind === "short-notes" ? "short-notes" : "miq";
+        const selected = activeKind === "short-notes" ? shortNotesPdfs : miqPdfs;
+        document.querySelectorAll("[data-resource-kind]").forEach((button) => {
+          const active = button.dataset.resourceKind === activeKind;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        if (searchInput) {
+          searchInput.value = "";
+          searchInput.placeholder = activeKind === "short-notes" ? "Search a short-notes chapter…" : "Search an MIQ chapter…";
+        }
+        if (clearSearch) clearSearch.hidden = true;
+        if (activeKind === "short-notes") {
+          listNode.innerHTML = selected.length ? "" : `<div class="portal-coming-soon portal-short-notes-empty"><span class="portal-coming-icon">✎</span><small>SHORT NOTES LIBRARY</small><h2>Short Notes will appear here</h2><p>Quick-revision PDFs for ${escapeHTML(subject.name)} will show here as soon as they are uploaded to the Short Notes folder.</p><span class="coming-soon-pill">COMING SOON</span></div>`;
+        } else {
+          listNode.innerHTML = selected.length ? "" : `<div class="portal-coming-soon"><span class="portal-coming-icon">✦</span><small>VISTAAR MIQ SERIES</small><h2>Chapter materials are coming soon</h2><p>Class ${cls} ${escapeHTML(subject.name)} MIQ PDFs will appear here when uploaded to the subject folder in Google Drive.</p><span class="coming-soon-pill">COMING SOON</span></div>`;
+        }
+        currentCards = selected.map((file) => {
+          const title = String(file.name || "Study Material").replace(/\.pdf$/i, "");
+          const typeParam = activeKind === "short-notes" ? "short-notes" : "miq";
+          const link = `pdf.html?fileId=${encodeURIComponent(file.id)}&class=${cls}&subject=${encodeURIComponent(subject.id)}&type=${typeParam}&title=${encodeURIComponent(title)}`;
+          return `<article class="portal-material-card is-available" data-chapter-search="${escapeHTML(title.toLocaleLowerCase())}"><span class="portal-material-icon">▤</span><div class="portal-material-copy"><small>${activeKind === "short-notes" ? "SHORT NOTES · QUICK REVISION PDF" : "VISTAAR MIQ SERIES · CHAPTER-WISE PDF"}</small><h3>${escapeHTML(title)}</h3><p>${escapeHTML(formatFileSize(file.size))} · EZEE VISION CHAMPUA</p></div><a class="portal-material-action" href="${link}">READ ONLINE ↗</a></article>`;
+        });
+        if (selected.length) listNode.innerHTML = currentCards.join("");
+        if (emptyState) emptyState.hidden = true;
         filterChapters();
-      }
+        if (activeKind === "short-notes") {
+          try { history.replaceState(null, "", `${location.pathname}${location.search.replace(/([?&])type=[^&]*/i, "$1").replace(/[?&]$/, "")}${location.search.includes("?") ? "&" : "?"}type=short-notes`); } catch (_) {}
+        } else {
+          try {
+            const cleaned = location.search.replace(/([?&])type=[^&]*/i, "$1").replace(/[?&]$/, "");
+            history.replaceState(null, "", `${location.pathname}${cleaned}`);
+          } catch (_) {}
+        }
+      };
+
+      const filterChapters = () => {
+        const query = String(searchInput?.value || "").trim().toLocaleLowerCase();
+        const terms = query.split(/\s+/).filter(Boolean);
+        let visible = 0;
+        const cards = Array.from(listNode.querySelectorAll("[data-chapter-search]"));
+        cards.forEach((card) => {
+          const titleText = String(card.dataset.chapterSearch || "");
+          const match = !terms.length || terms.every((term) => titleText.includes(term));
+          card.classList.toggle("is-search-hidden", !match);
+          if (match) visible++;
+        });
+        if (clearSearch) clearSearch.hidden = !query;
+        if (emptyState) {
+          emptyState.hidden = visible !== 0 || cards.length === 0;
+          if (visible === 0 && cards.length) emptyState.hidden = false;
+        }
+        if (searchCount) searchCount.textContent = query ? `${visible} of ${cards.length} chapters found` : `${cards.length} ${cards.length === 1 ? "chapter" : "chapters"} available`;
+      };
+      searchInput?.addEventListener("input", () => { dismissTip(); filterChapters(); });
+      clearSearch?.addEventListener("click", () => { if (searchInput) { searchInput.value = ""; filterChapters(); searchInput.focus(); } });
+      $("miqResourceTab")?.addEventListener("click", () => renderSelectedKind("miq"));
+      $("shortNotesResourceTab")?.addEventListener("click", () => renderSelectedKind("short-notes"));
+      renderSelectedKind(initialKind);
     } catch (error) {
       const message = error?.message || "Unable to connect to the Google Drive library.";
-      $("portalContent").innerHTML = shell(`<div class="portal-coming-soon portal-api-error"><span class="portal-coming-icon">!</span><small>LIBRARY CONNECTION</small><h2>Unable to load materials</h2><p>${escapeHTML(message)}</p><button class="portal-primary-button" id="retryDriveMaterials" type="button">Try again ↻</button></div>`);
+      $("portalContent").innerHTML = shell() + `<div class="portal-coming-soon portal-api-error"><span class="portal-coming-icon">!</span><small>LIBRARY CONNECTION</small><h2>Unable to load materials</h2><p>${escapeHTML(message)}</p><button class="portal-primary-button" id="retryDriveMaterials" type="button">Try again ↻</button></div>`;
       $("retryDriveMaterials")?.addEventListener("click", () => renderMaterialsPage());
     }
   }
@@ -374,23 +434,27 @@
     const subjectId = normalSubject(params.get("subject") || staticMaterial?.subject || "sst");
     const actualSubject = subjectDefs.find((item) => item.id === subjectId) || subjectDefs[0];
     const materialTitle = String(params.get("title") || staticMaterial?.chapter || staticMaterial?.title || "Study Material");
+    const materialType = params.get("type") === "short-notes" ? "short-notes" : "miq";
     currentMaterial = {
       ...(staticMaterial || {}),
       id: staticMaterial?.id || idFromDrive,
       fileId: idFromDrive,
       className: `Class ${classNumber}`,
       subject: actualSubject.short,
+      materialType,
       chapter: materialTitle,
       title: materialTitle,
-      description: staticMaterial?.description || "Read this chapter-wise VISTAAR MIQ PDF inside the EZEE VISION CHAMPUA reader portal."
+      description: staticMaterial?.description || (materialType === "short-notes" ? "Read this quick-revision Short Notes PDF inside the EZEE VISION CHAMPUA reader portal." : "Read this chapter-wise VISTAAR MIQ PDF inside the EZEE VISION CHAMPUA reader portal.")
     };
 
     document.title = `${materialTitle} | EZEE VISION CHAMPUA`;
     const breadcrumb = $("portalBreadcrumb");
-    if (breadcrumb) breadcrumb.innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${encodeURIComponent(classNumber)}">Class ${escapeHTML(classNumber)}</a><i>›</i><a href="subject.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">${actualSubject.name}</a><i>›</i><a href="materials.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">VISTAAR MIQ</a><i>›</i><b>PDF Reader</b>`;
-    $("pdfPortalMeta").textContent = `CLASS ${classNumber} · ${actualSubject.name.toUpperCase()} · VISTAAR MIQ SERIES`;
+    const materialKindLabel = materialType === "short-notes" ? "SHORT NOTES · QUICK REVISION" : "VISTAAR MIQ SERIES";
+    const materialsReturnUrl = `materials.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}${materialType === "short-notes" ? "&type=short-notes" : ""}`;
+    if (breadcrumb) breadcrumb.innerHTML = `<a href="index.html">Home</a><i>›</i><a href="class.html?class=${encodeURIComponent(classNumber)}">Class ${escapeHTML(classNumber)}</a><i>›</i><a href="subject.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}">${actualSubject.name}</a><i>›</i><a href="${materialsReturnUrl}">${materialType === "short-notes" ? "SHORT NOTES" : "VISTAAR MIQ"}</a><i>›</i><b>PDF Reader</b>`;
+    $("pdfPortalMeta").textContent = `CLASS ${classNumber} · ${actualSubject.name.toUpperCase()} · ${materialKindLabel}`;
     const backToMaterials = $("pdfBackToMaterials");
-    if (backToMaterials) backToMaterials.href = `materials.html?class=${encodeURIComponent(classNumber)}&subject=${actualSubject.id}`;
+    if (backToMaterials) backToMaterials.href = materialsReturnUrl;
     $("pdfPortalHeading").textContent = materialTitle;
     $("pdfPortalDescription").textContent = currentMaterial.description;
     refreshPdfActions();
@@ -432,7 +496,7 @@
 
   function watermarkMarkup() {
     const marks = Array.from({ length: 18 }, () => `<span>EZEE VISION CHAMPUA</span>`).join("");
-    return `<div class="pdf-page-watermark" aria-hidden="true">${marks}<b>EZEE VISION CHAMPUA</b></div>`;
+    return `<div class="pdf-page-watermark" aria-hidden="true"><div class="pdf-watermark-pattern">${marks}</div><b class="pdf-watermark-center">EZEE VISION CHAMPUA</b></div>`;
   }
 
   function updatePageIndicator() {
