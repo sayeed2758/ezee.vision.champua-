@@ -20,37 +20,46 @@ hero audio button, About section aur free Resources library.
 - Bas. Hero section ka yellow speaker button isi file ko play karega.
 - Agar alag filename rakhna ho to js/config.js mein introAudio path change karein.
 
-3) MOST IMPORTANT QUESTIONS PDF UPLOAD KAISE KAREIN
---------------------------------------------------
-Is starter version mein public website static hai; isliye upload server/admin panel
-se nahi hota. Aap PDF ko project folder mein add karke resource list mein register
-karenge. Students ko resource free mein dikhega aur PDF open/download kar sakenge.
+3) GOOGLE DRIVE PAR VISTAAR MIQ AUR SHORT NOTES UPLOAD KAISE KAREIN
+---------------------------------------------------------------------
+Website ab Google Drive se PDFs automatically read karti hai. Har PDF ke liye
+js/resources.js mein entry add karne ki zaroorat nahi hai.
 
-STEP A — PDF copy karein:
-assets/resources/ ke andar apni PDF file paste karein.
-Example filename: class-9-history-chapter-1-miq.pdf
+EXISTING VISTAAR MIQ PDFs:
+- Existing arrangement bilkul same rakhein.
+- MIQ PDFs ko subject folder ke andar direct upload karein.
 
-STEP B — js/resources.js open karein. EV_RESOURCES array ke andar is format ka
-object paste karke apni details bhar dein:
+SHORT NOTES PDFs:
+- Google Drive kholo aur required class folder kholo.
+- Subject folder kholo, jaise Class 9 > Social Science.
+- Subject folder ke andar ek naya folder EXACT naam se banao: Short Notes
+- Apne short-notes PDFs isi Short Notes folder ke andar upload karo.
+- Website par us subject ke Materials page mein SHORT NOTES tab automatically
+  dikhayega. Student PDF ko wahin se open kar sakenge.
 
-window.EV_RESOURCES = [
-  {
-    id: "class-9-history-chapter-1-miq",
-    title: "Most Important Questions",
-    className: "Class 9",
-    subject: "Social Science",
-    chapter: "Chapter 1 — Aapke Chapter Ka Naam",
-    type: "Most Important Questions",
-    description: "Chapter-wise important questions with answers.",
-    file: "assets/resources/class-9-history-chapter-1-miq.pdf",
-    featured: true
-  }
-];
+EXAMPLE DRIVE STRUCTURE:
+Google Drive Root/
+  Class 9/
+    Social Science/
+      Resistance and Resilience MIQ.pdf      (existing VISTAAR MIQ)
+      Life on Earth MIQ.pdf                  (existing VISTAAR MIQ)
+      Short Notes/
+        Resistance and Resilience Short Notes.pdf
+        Life on Earth Short Notes.pdf
 
-- Ek se zyada PDFs ke liye array mein objects ko comma se separate karein.
-- file path aur actual PDF filename bilkul same hona chahiye.
-- Website par class filters aur search automatically ban jayenge.
-- File ko folder mein add karna aur resources.js mein entry dalna dono zaroori hain.
+YEHI STRUCTURE Class 6, 7, 8 aur 10 ke Mathematics, Science aur Social Science
+folders mein bhi use kar sakte hain. Folder name "Short Notes" rakhein. Existing
+MIQ files ko move ya rename karne ki zaroorat nahi hai.
+
+WATERMARK:
+- Website PDF reader har PDF page par repeated diagonal EZEE VISION CHAMPUA
+  watermark ke saath centre mein bada, bold watermark bhi dikhata hai.
+- Ye reader overlay hai; original Google Drive PDF file ko modify nahi karta.
+- Free PDF download ke liye login/password nahi chahiye. Download se pehle Name,
+  10-digit mobile aur full address mandatory hain.
+- Details Cloudflare KV mein 365 days store hoti hain; PDF par name + mobile + date
+  ka permanent watermark lagta hai. Iske liye Worker mein DOWNLOAD_LEADS KV binding
+  zaroori hai. Full setup STUDENT_LOGIN_SETUP_HINGLISH.txt mein hai.
 
 4) WHATSAPP / TELEGRAM LINKS
 ----------------------------
@@ -64,20 +73,30 @@ socialLinks: {
 Apne real number/channel se placeholders replace karein. Blank chhodenge to icons
 website par hide rahenge.
 
-5) BRANDING / DESIGN FILES
---------------------------
-- Logo: assets/ev-logo.png (aapka diya hua logo)
+5) BRANDING / WEBSITE SETTINGS
+------------------------------
+- Logo: assets/ev-logo.png
 - Main page: index.html
-- Styling: css/styles.css
+- Main styling: css/styles.css
+- Library + PDF reader styling: css/portal.css
 - Website behaviour: js/app.js
-- Website settings: js/config.js
-- Free PDF listing: js/resources.js
+- Library / PDF reader behaviour: js/portal.js
+- Website settings + Google Drive connection: js/config.js
+- Legacy manual resource list: js/resources.js (automatic Drive library ke liye empty reh sakti hai)
 - Audio folder: assets/audio/
-- PDF folder: assets/resources/
 
-IMPORTANT NOTE
+GOOGLE DRIVE CONNECTION
+-----------------------
+- js/config.js mein pdfBackendUrl aur driveRootFolderId already configured hone chahiye.
+- Google Drive root ke andar Class 6, Class 7, Class 8, Class 9 aur Class 10 folders rakhein.
+- Har Class ke andar Mathematics, Science aur Social Science subject folders rakhein.
+- Subject folder ke direct PDFs VISTAAR MIQ tab mein aayenge.
+- Subject folder ke andar "Short Notes" naam ka child folder banayein; uske PDFs Short Notes tab mein aayenge.
+- Detailed steps ke liye SHORT_NOTES_UPLOAD_GUIDE_HINGLISH.txt dekhein.
+
+WATERMARK NOTE
 --------------
-Ye ZIP front-end website hai, backend admin-upload system nahi. Static hosting par
-PDFs website ke project ke saath deploy hoti hain. Agar baad mein aapko phone se
-login karke admin panel mein PDF upload karna ho aur bina code edit kiye publish
-karna ho, to uske liye separate database/storage backend add karna padega.
+PDF reader har page par repeated diagonal + large bold centre EZEE VISION CHAMPUA
+watermark overlay dikhata hai. Downloaded PDF par server-side name + mobile + date
+watermark embed hota hai. Public download ke liye Cloudflare Worker mein DOWNLOAD_LEADS
+KV namespace bind karna mandatory hai; setup guide dekhein.
