@@ -1,0 +1,58 @@
+/* Student tour inspired by the supplied orange spotlight walkthrough. */
+.ev-guide-overlay {
+  position: fixed; inset: 0; z-index: 99970;
+  background: rgba(22, 17, 47, .72);
+  pointer-events: none;
+  backdrop-filter: blur(1.5px);
+}
+.ev-guide-overlay[hidden], .ev-guide-panel[hidden], .ev-guide-launcher[hidden] { display:none !important; }
+.ev-guide-launcher {
+  position: fixed; z-index: 99975; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:7px 12px 7px 8px;
+  border:2px solid #ff7900; border-radius:999px; background:#ff7900; color:#211333;
+  box-shadow:0 5px 0 rgba(255,255,255,.95) inset, 0 8px 25px rgba(255,112,0,.32);
+  font:800 14px/1 'DM Sans',sans-serif; cursor:grab; touch-action:none; user-select:none;
+}
+.ev-guide-launcher:active { cursor:grabbing; }
+.ev-guide-launcher-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff4e8; color:#e65c00; font-size:19px; font-weight:900; }
+.ev-guide-grip { font-size:16px; opacity:.7; }
+.ev-guide-panel {
+  position:fixed; z-index:99995; left:50%; top:18px; transform:translateX(-50%);
+  width:min(540px, calc(100vw - 32px)); max-height:min(52vh, 360px); overflow:auto;
+  padding:20px 22px 17px; border:1px solid rgba(255,255,255,.96); border-radius:25px;
+  background:#fff; color:#19162c; box-shadow:0 18px 55px rgba(0,0,0,.26);
+  font-family:'Kalam','Comic Sans MS',cursive; touch-action:pan-y;
+}
+.ev-guide-step-label { color:#b94c12; font:600 14px/1.2 'Kalam',cursive; margin-bottom:7px; }
+.ev-guide-panel h3 { margin:0 0 7px; color:#15152c; font:700 clamp(20px,4vw,25px)/1.2 'Kalam','Comic Sans MS',cursive; }
+.ev-guide-panel p { margin:0; color:#514b5f; font:400 clamp(15px,3.4vw,18px)/1.48 'Kalam','Comic Sans MS',cursive; }
+.ev-guide-footer { display:flex; align-items:center; gap:12px; margin-top:17px; }
+.ev-guide-footer button { min-height:46px; padding:8px 19px; border:0; border-radius:999px; font:600 17px/1 'Kalam',cursive; cursor:pointer; }
+.ev-guide-spacer { flex:1; }
+.ev-guide-skip { padding-left:2px !important; background:transparent; color:#5a526a; text-decoration:underline; text-underline-offset:4px; }
+.ev-guide-prev { background:#f4f0eb; color:#302941; }
+.ev-guide-next { min-width:118px; background:#ff7900; color:#20152b; box-shadow:0 3px 0 #ffd2a8 inset; }
+.ev-guide-highlight {
+  position:relative !important; z-index:99985 !important;
+  outline:4px solid #ff7900 !important; outline-offset:5px !important;
+  box-shadow:0 0 0 9px rgba(255,255,255,.98), 0 0 0 13px rgba(255,121,0,.98), 0 0 30px 13px rgba(255,121,0,.32) !important;
+  border-radius:15px !important; animation:evGuideSpotlight 1.35s ease-in-out infinite;
+}
+.ev-guide-pointer { position:fixed; z-index:99990; display:none; color:#fff; font:900 42px/1 system-ui,sans-serif; -webkit-text-stroke:2px #17132b; filter:drop-shadow(2px 4px 1px rgba(0,0,0,.35)); transform:rotate(35deg); pointer-events:none; animation:evGuidePointer 1s ease-in-out infinite; }
+@keyframes evGuideSpotlight { 0%,100% { outline-offset:4px; } 50% { outline-offset:8px; } }
+@keyframes evGuidePointer { 0%,100% { translate:0 0; } 50% { translate:3px 5px; } }
+.ev-download-modal .signin-dialog { max-width:460px; }
+.ev-download-modal .student-signin-form textarea { width:100%; min-height:84px; resize:vertical; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:500 14px/1.45 'DM Sans',sans-serif; }
+.ev-download-modal .student-signin-form label span { color:#d44; }
+.ev-download-modal .student-signin-form input { width:100%; }
+.ev-download-modal .signin-intro { margin-bottom:16px; }
+@media(max-width:520px) {
+  .ev-guide-launcher { right:11px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); min-height:44px; }
+  .ev-guide-panel { width:calc(100vw - 30px); padding:17px 18px 15px; border-radius:23px; max-height:48vh; }
+  .ev-guide-panel h3 { font-size:21px; }
+  .ev-guide-panel p { font-size:16px; }
+  .ev-guide-footer { margin-top:13px; gap:8px; }
+  .ev-guide-footer button { min-height:43px; padding:7px 15px; font-size:16px; }
+  .ev-guide-next { min-width:108px; }
+}
+@media(prefers-reduced-motion:reduce) { .ev-guide-highlight,.ev-guide-pointer { animation:none; } }
