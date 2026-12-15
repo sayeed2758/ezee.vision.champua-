@@ -10,8 +10,8 @@ function corsHeaders(request, env) {
   const allowed = env.ALLOWED_ORIGIN || "*";
   return {
     "Access-Control-Allow-Origin": allowed === "*" ? "*" : (requestOrigin === allowed ? allowed : allowed),
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -106,19 +106,6 @@ async function fetchDrivePdf(fileId, env) {
   return { bytes: await fileResponse.arrayBuffer(), name: metadata.name || "ezee-vision-material.pdf" };
 }
 
-async function verifyFirebaseUser(request, env) {
-  const authorization = request.headers.get("Authorization") || "";
-  const tokenMatch = authorization.match(/^Bearer\s+(.+)$/i);
-  if (!tokenMatch) return null;
-  const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(env.FIREBASE_WEB_API_KEY || "")}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ idToken: tokenMatch[1] })
-  });
-  if (!response.ok) return null;
-  const data = await response.json();
-  return Array.isArray(data.users) && data.users.length ? data.users[0] : null;
-}
 
 function safeFilename(name) {
   const cleaned = String(name || "ezee-vision-material.pdf").replace(/[\\/:*?"<>|\r\n]+/g, "-").replace(/\s+/g, " ").slice(0, 120);
@@ -172,41 +159,40 @@ export default {
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method !== "GET") return json({ error: "Method not allowed." }, 405, cors);
-
     const url = new URL(request.url);
-    if (url.pathname === "/health") return json({ ok: true, service: "EZEE VISION CHAMPUA PDF delivery" }, 200, cors);
-    if (url.pathname !== "/view" && url.pathname !== "/download") return json({ error: "Not found." }, 404, cors);
-    const fileId = url.searchParams.get("fileId") || "";
-    if (!fileId) return json({ error: "Missing fileId." }, 400, cors);
-
-    let user = null;
-    if (url.pathname === "/download") {
-      user = await verifyFirebaseUser(request, env);
-      if (!user) return json({ error: "Sign in is required to download this PDF." }, 401, cors);
+    if (url.pathname === "/health" && request.method === "GET") return json({ ok: true, service: "EZEE VISION CHAMPUA PDF delivery", publicLeadDownload: Boolean(env.DOWNLOAD_LEADS) }, 200, cors);
+    if (url.pathname === "/view" && request.method === "GET") {
+      const fileId = url.searchParams.get("fileId") || "";
+      if (!fileId) return json({ error: "Missing fileId." }, 400, cors);
+      try {
+        const source = await fetchDrivePdf(fileId, env);
+        const stamped = await stampEveryPage(source.bytes, "EZEE VISION CHAMPUA | PERSONAL STUDY VIEW");
+        return new Response(stamped, { status: 200, headers: { ...cors, "Content-Type": "application/pdf", "Content-Disposition": `inline; filename="${safeFilename(source.name)}"`, "Cache-Control": "private, no-store, max-age=0", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": `frame-ancestors 'self' ${String(env.ALLOWED_ORIGIN || "https://*.vercel.app").replace(/^https?:\/\//, "https://")}` } });
+      } catch (error) { return json({ error: error?.message || "PDF processing failed." }, 502, cors); }
     }
+    if (url.pathname !== "/download") return json({ error: "Not found." }, 404, cors);
+    if (request.method !== "POST") return json({ error: "Use the download details form." }, 405, cors);
+    if (!env.DOWNLOAD_LEADS) return json({ error: "Download details storage abhi configure nahi hai. Institute ko Cloudflare Worker mein DOWNLOAD_LEADS KV binding add karna hoga." }, 503, cors);
+
+    const fileId = url.searchParams.get("fileId") || "";
+    if (!fileId) return json({ error: "Missing PDF file ID." }, 400, cors);
+    let details;
+    try { details = await request.json(); } catch (_) { return json({ error: "Please submit the download form again." }, 400, cors); }
+    const name = String(details?.name || "").trim().replace(/\s+/g, " ");
+    const mobile = String(details?.mobile || "").replace(/\D/g, "");
+    const address = String(details?.address || "").trim().replace(/\s+/g, " ");
+    if (!/^[\p{L}][\p{L} .'-]{1,78}$/u.test(name)) return json({ error: "Please enter a valid full name." }, 400, cors);
+    if (!/^[6-9]\d{9}$/.test(mobile)) return json({ error: "Enter a valid 10-digit Indian mobile number." }, 400, cors);
+    if (address.length < 8 || address.length > 300) return json({ error: "Please enter your complete address (8–300 characters)." }, 400, cors);
 
     try {
       const source = await fetchDrivePdf(fileId, env);
-      const date = new Date().toISOString().slice(0, 10);
-      const identity = user ? (user.phoneNumber || String(user.email || "").split("@")[0] || user.localId || "Verified student") : "PERSONAL STUDY VIEW";
-      const watermark = `EZEE VISION CHAMPUA | ${identity} | ${date}`;
-      const stamped = await stampEveryPage(source.bytes, watermark);
-      const disposition = url.pathname === "/download" ? "attachment" : "inline";
-      const filename = safeFilename(source.name);
-      return new Response(stamped, {
-        status: 200,
-        headers: {
-          ...cors,
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `${disposition}; filename="${filename}"`,
-          "Cache-Control": "private, no-store, max-age=0",
-          "X-Content-Type-Options": "nosniff",
-          "Content-Security-Policy": `frame-ancestors 'self' ${String(env.ALLOWED_ORIGIN || "https://*.vercel.app").replace(/^https?:\/\//, "https://")}`
-        }
-      });
-    } catch (error) {
-      return json({ error: error?.message || "PDF processing failed." }, 502, cors);
-    }
+      const date = new Date().toISOString();
+      const leadId = crypto.randomUUID();
+      const leadRecord = { id: leadId, name, mobile, address, fileId, material: source.name, downloadedAt: date, source: "website-free-pdf-download" };
+      await env.DOWNLOAD_LEADS.put(`download:${date.slice(0, 10)}:${leadId}`, JSON.stringify(leadRecord), { expirationTtl: 31536000 });
+      const stamped = await stampEveryPage(source.bytes, `EZEE VISION CHAMPUA | ${name} | ${mobile} | ${date.slice(0, 10)}`);
+      return new Response(stamped, { status: 200, headers: { ...cors, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${safeFilename(source.name)}"`, "Cache-Control": "private, no-store, max-age=0", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": `frame-ancestors 'self' ${String(env.ALLOWED_ORIGIN || "https://*.vercel.app").replace(/^https?:\/\//, "https://")}` } });
+    } catch (error) { return json({ error: error?.message || "PDF processing failed." }, 502, cors); }
   }
 };
