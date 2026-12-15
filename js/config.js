@@ -31,6 +31,7 @@ window.EV_CONFIG = {
   pdfBackendUrl: "https://ezee-vision-api.ezeevisionchampua.workers.dev",
   // Google Drive main folder containing Class 6, Class 7, Class 8, Class 9 and Class 10.
   driveRootFolderId: "12HxVCpz_RbyTra7SkGvvJKvMQR_2886L",
-  // Keep blank until a Firebase-authenticated, permanently watermarked download route is deployed.
-  pdfDownloadEndpoint: ""
+  // Deployed Worker /download route. Student login still requires Firebase Web App values
+  // and the Worker FIREBASE_WEB_API_KEY secret before downloads can be used.
+  pdfDownloadEndpoint: "https://ezee-vision-api.ezeevisionchampua.workers.dev/download"
 };
